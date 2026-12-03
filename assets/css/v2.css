@@ -1,0 +1,377 @@
+/* Home v2.1, "the name". It opens as the temple's dark posters do: on a dark ground, under a pointed arch, the domes of
+   the altar over the temple's name in capitals, three facts, photographs in a staggered row with the round
+   announcement; the posters' paper rises under them with the outline of the temple's doors. Then the events beside
+   the daily schedule on its plaque, and blocks whose forms the page chooses (`look` in _data/variants.yml): the ways
+   in, the gifts of bhakti, the Sunday Feast, taking part (ways.html, feast.html; their styles are in parts.css).
+   Shared pieces in variant.css and parts.css; values from tokens.css only. */
+.v2-1 { --rise: 6cqw; --width-content: 1360px; --gutter: max(var(--space-5), calc((100% - var(--width-content)) / 2)); }   /* this page's measure is wider than the site's */
+main { container-type: inline-size; }   /* --rise is measured on <main>, which is as wide as the page */
+
+/* ── Where the paper begins (look.split, a class on .name). Its upper edge has the outline of the temple's doors
+   (--mask-door): a mask over a strip of the paper's own colour, as wide as the page and 6% of that high (--rise).
+     after   under the photographs: the whole top stands on the dark, and the edge rises over the events
+     facts   under today's facts: the photographs stand on the paper
+     photos  behind the photographs: they stand across the edge, their heads on the dark and their feet on the paper ── */
+.is-split-after ~ .agenda::before, .is-split-facts .name-night::after { content: ''; position: absolute; inset: calc(1px - var(--rise)) 0 auto; height: var(--rise); background: var(--color-bg); -webkit-mask: var(--mask-door) center / 100% 100% no-repeat; mask: var(--mask-door) center / 100% 100% no-repeat; pointer-events: none; }
+/* facts, photos: only .name-night, from the domes to today's facts, is dark, from edge to edge of the page (--bleed: from the name's own measure out to the page's edge). */
+.name:is(.is-split-facts, .is-split-photos) { --bleed: calc(50cqw - 50%); padding-top: 0; padding-bottom: var(--space-5); background: var(--color-bg); color: var(--color-text); }
+:is(.is-split-facts, .is-split-photos) .name-night { position: relative; margin: 0 calc(-1 * var(--bleed)); padding: var(--space-5) var(--bleed) var(--space-8); background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.is-split-facts .name-night { padding-bottom: calc(var(--rise) + var(--space-7)); }
+.is-split-facts .name-night::after { inset: auto 0 -1px; }
+.is-split-facts .name-photos { margin-top: var(--space-6); }
+.is-split-facts .name-photos :focus-visible { outline-color: currentColor; }
+.is-split-facts a.name-badge:hover { background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+/* photos: the dark runs on behind the photographs, down to --split of the Deities' photograph, and the paper's edge is
+   cut out of its foot (the door's outline taken away from the dark by a second mask). It stands in the photographs'
+   own first row, which is as high as that photograph, so the caption under the first photograph is always on the paper. */
+.is-split-photos .name-photos { --split: 54%; isolation: isolate; margin-top: 0; }
+.is-split-photos .name-photos::before { content: ''; grid-column: 1 / -1; grid-row: 1; align-self: start; z-index: -1; height: var(--split); margin: 0 calc(-1 * var(--bleed)); background: var(--color-bg-dark); -webkit-mask: linear-gradient(black, black), var(--mask-door) bottom / 100% var(--rise) no-repeat; mask: linear-gradient(black, black), var(--mask-door) bottom / 100% var(--rise) no-repeat; -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* ── Over the top, while something lasts at the temple (an event of its calendar of more than a day): one line on the
+   deeper dark, its name, its last day in gold, and an arrow; the whole line leads to the event's page. The menu under it
+   moves up by 8px; the 28px by which the page still grows are taken off the arch (--ribbon), so that the first
+   screen holds what it held. ── */
+.season { background: var(--color-bg-deep); color: var(--color-text-on-dark); font: var(--text-label)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; text-align: center; }
+.season a { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--space-3); min-height: 36px; padding: var(--space-1) var(--space-5); transition: color var(--duration-fast) var(--ease-out); }
+.season i { width: 3px; height: 3px; border-radius: var(--radius-round); background: var(--color-accent); }
+.season i + span, .season .arrow { color: var(--color-accent); }
+.season a:hover { color: var(--color-accent); }
+.season :focus-visible { outline-color: var(--color-text-on-dark); outline-offset: calc(-1 * var(--space-1)); }
+.season + .top { padding-top: var(--space-2); }
+.season ~ main { --ribbon: 28px; }
+
+/* ── Top: one row on the dark ground, as on home v3 (variant/top.html). In the middle the temple's logo, its lotus in
+   gold (the flower fills the upper 65.9% of the mark, the name stands under it); the menu close on both sides of it
+   at one even step, its words standing on the line "ISKCON" stands on in the mark (81.05% down the drawing, so 19.16%
+   of its width above its foot); the language in its gold ring at the far end. ── */
+.top { position: relative; z-index: 3; padding: var(--space-4) 3vw 0; background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.top-row { --gap: clamp(var(--space-5), 2.6vw, var(--space-7)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: baseline; column-gap: var(--gap); font: var(--text-small)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.top-row:lang(fr) { --gap: clamp(var(--space-4), 1.7vw, var(--space-6)); }   /* French names are a third longer */
+.top-row > .menu { grid-column: 1; justify-content: flex-end; }
+.top-end { grid-column: 3; display: flex; align-items: baseline; gap: var(--space-2); }
+.top-end .menu { margin-right: auto; }
+.top-brand { --mark: 84px; grid-column: 2; display: block; width: var(--mark); }
+.top-brand .logo { display: inline-block; width: 100%; vertical-align: calc(var(--mark) * -.1916); background: linear-gradient(var(--color-accent) 65.9%, var(--color-text-on-dark) 65.9%); }
+.top-line { display: none; }   /* the whole menu in one line: only where the two halves do not fit */
+.menu { display: flex; gap: 0 var(--gap); }
+.menu > li { position: relative; }
+.menu a { display: flex; align-items: center; min-height: var(--size-hit); white-space: nowrap; transition: color var(--duration-fast) var(--ease-out); }
+.menu a:hover, .menu > li:focus-within > a { color: var(--color-accent); }
+/* The pages under a name: they open under it for the pointer and for the keyboard. */
+.menu ul { position: absolute; top: 100%; left: calc(-1 * var(--space-5)); z-index: 1; min-width: 232px; padding: var(--space-3) 0; border: var(--border-on-dark); background: var(--color-bg-dark); font: var(--text-small)/var(--leading-snug) var(--font-text); letter-spacing: normal; text-transform: none; visibility: hidden; opacity: 0; translate: 0 calc(-1 * var(--space-1)); transition: opacity var(--duration-fast) var(--ease-out), translate var(--duration-fast) var(--ease-out), visibility var(--duration-fast); }
+.menu > li:is(:hover, :focus-within) > ul { visibility: visible; opacity: 1; translate: 0; }
+.menu ul a { padding: 0 var(--space-5); }
+.top-lang { display: inline-grid; place-items: center; width: var(--size-hit); height: var(--size-hit); border: 1px solid var(--color-rule-gold); border-radius: var(--radius-round); font-size: var(--text-label); transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
+.top-lang:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.top :focus-visible, .name :focus-visible { outline-color: var(--color-text-on-dark); }
+
+/* ── The name, on night ─────────────────────────────────── */
+.name { position: relative; overflow-x: clip; padding: var(--space-5) var(--gutter) calc(var(--rise) + var(--space-8)); background: var(--color-bg-dark); color: var(--color-text-on-dark); }   /* clipped sideways: the round announcement is turned, and the corners of its box, not its circle, reach past the edge of a narrow tablet */
+/* Over the name, the altar's niche under its pointed arch, a little of the violet within it, deepest at its foot, and
+   in it the three domes: their 3D model drawn in relief by assets/js/domes.js. Where it cannot be drawn the script says
+   data-view="engraving", and the engraving of the temple's own poster stands there; so too without scripts. The domes
+   stand within the arch, and its lower edge hides their feet.
+   As the page is scrolled they are seen from lower down, at the same size. */
+/* As wide as the screen's height allows: on a laptop the menu over it and the name with its line under it take 422px
+   (and the line over the menu, when there is one, its own height), and what today is still shows on the first screen;
+   the arch is 0.69 of its width high. */
+.name-sky { position: relative; width: min(100%, 700px, max(320px, (100svh - 422px - var(--ribbon, 0px)) / .69)); margin: 0 auto var(--space-6); }
+.name-niche { position: relative; aspect-ratio: 1000 / 690; clip-path: url(#niche); background: radial-gradient(ellipse 72% 96% at 50% 100%, color-mix(in srgb, var(--color-link) 34%, var(--color-bg-dark)), color-mix(in srgb, var(--color-link) 8%, var(--color-bg-dark)) 82%); }
+.name-arch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--color-accent); stroke-width: 1.5px; pointer-events: none; }
+.name-arch > path { vector-effect: non-scaling-stroke; }
+.name-domes { position: absolute; inset: auto 5% 0; display: none; aspect-ratio: 930 / 448; }
+.name-domes::before, .name-domes::after { content: ''; position: absolute; inset: 0; }
+.name-domes::before { background: var(--color-text-on-dark); -webkit-mask: var(--ornament-domes) center / contain no-repeat; mask: var(--ornament-domes) center / contain no-repeat; }
+.name-domes::after { background: var(--color-accent); -webkit-mask: var(--ornament-domes-gold) center / contain no-repeat; mask: var(--ornament-domes-gold) center / contain no-repeat; }
+.name-model { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--duration-slow) var(--ease-out); }
+.name-sky.is-drawn .name-model { opacity: 1; }
+.name-sky[data-view="engraving"] .name-model { display: none; }
+.name-sky[data-view="engraving"] .name-domes { display: block; }
+@media (scripting: none) { .name-sky .name-model { display: none; } .name-sky .name-domes { display: block; } }
+/* Tonight's moon, a little larger than the language's ring, out at the left of the arch and level with its shoulder,
+   its phase named before it in an italic hand while the pointer is on it. It is held by its lower right corner, the point nearest the arch: 6% of
+   the arch's width out from the arch's foot where the page has the room, and no further than leaves the longest name
+   of a phase (214px with the moon, "Gibbeuse décroissante") 24px from the page's edge (--reach); at the nearest, 12% of
+   the arch's width inside its foot, still clear of its curve. The moon is a photograph (--ornament-moon); its phase is
+   a mask over it, set by assets/js/moon.js (--phase); the same moon stands for a day of the calendar in the list of events. */
+.moon { display: block; aspect-ratio: 1; background: var(--ornament-moon) center / contain no-repeat; -webkit-mask: var(--phase, none) center / 100% 100% no-repeat; mask: var(--phase, none) center / 100% 100% no-repeat; }
+.name-moon { --reach: 238px; position: absolute; right: clamp(88%, calc(100% + (100cqw - 100%) / 2 - var(--reach)), 106%); bottom: 69%; z-index: 1; display: flex; flex-direction: row-reverse; align-items: center; gap: var(--space-3); color: var(--color-text-on-dark); white-space: nowrap; }
+.name-moon .moon { width: 48px; }
+.name-moon .moon-says { color: var(--color-accent); font: italic var(--weight-regular) var(--text-lead)/var(--leading-none) var(--font-note); opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
+.name-moon .moon:hover + .moon-says { opacity: 1; }   /* the phase is named only while the pointer is on the moon; a reader of the screen always hears it */
+@media (scripting: none) { .name-moon { display: none; } }   /* without its phase it would be a full moon every night */
+.name-line { position: relative; container-type: inline-size; }
+.name h1 { font: var(--weight-regular) 10.2cqi/var(--leading-none) var(--font-display); text-align: center; white-space: nowrap; }
+/* The poster's second line: what, where, when, in capitals between drawn dots. Where and when open: the address with
+   the way and the telephone, and the hours. */
+.name-what { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-5); font-family: var(--font-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.name-what { align-items: center; margin-top: var(--space-3); color: var(--color-accent); font-size: var(--text-lead); }
+.name-what > i { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+/* A word that opens a small panel under it (<details>): the address, the hours, the calendar. */
+.drop { position: relative; }
+.drop summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--size-hit); list-style: none; cursor: pointer; transition: color var(--duration-fast) var(--ease-out); }
+.drop summary::-webkit-details-marker { display: none; }
+.drop summary:hover, .drop[open] > summary { color: var(--color-text-on-dark); }   /* no arrow: the word itself answers the pointer, and stays lit while its list is open */
+.drop-panel { position: absolute; top: 100%; left: 50%; z-index: 4; translate: -50% 0; width: max-content; max-width: min(400px, 100vw - 2 * var(--space-5)); padding: var(--space-5) var(--space-5) var(--space-3); border: var(--border-on-dark); background: var(--color-bg-dark); color: var(--color-text-on-dark); font: var(--text-small)/var(--leading-body) var(--font-text); letter-spacing: normal; text-transform: none; text-align: left; }
+.drop-panel a { color: var(--color-accent); }
+.drop-panel a:hover { color: var(--color-text-on-dark); }
+.drop-panel p { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-2); }
+.drop-panel .hours { display: grid; gap: var(--space-1); }
+.drop-panel .hours dt { color: var(--color-accent); font-size: var(--text-label); }
+.drop-panel .hours dd + dt { margin-top: var(--space-2); }
+
+/* Between two waves (the footer's ornament), what a visitor asks first: what today is, what comes next, what is going
+   on now, and a note when there is one. Each stands on one line; the row shares its width among them. */
+.now { position: relative; display: flex; justify-content: space-between; gap: 0 var(--space-6); margin-top: var(--space-5); font-size: var(--text-small); }
+.now::before, .now::after, .foot-pages::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-accent); -webkit-mask: var(--ornament-wave) repeat-x left center / 4.2px 3px; mask: var(--ornament-wave) repeat-x left center / 4.2px 3px; }
+.now::after { inset: auto 0 0; }
+.now > :is(a, p), .now > .drop summary, .now-clock a { display: flex; align-items: center; gap: 0 var(--space-3); min-height: var(--space-8); white-space: nowrap; }
+.now > :is(a, p) { flex: none; }   /* only the calendar's line gives way when the row is full */
+.now .fact { flex: none; color: var(--color-accent); }
+.now a { transition: color var(--duration-fast) var(--ease-out); }
+.now a:hover { color: var(--color-accent); }
+.now time { color: var(--color-accent); }
+.now .now-watch { min-height: 0; margin-left: var(--space-2); color: var(--color-accent); }
+.now .now-watch:hover { color: var(--color-text-on-dark); }
+.now-note { font-style: italic; }
+/* The calendar's day: its line, and the month it opens. */
+.holy { flex: 0 1 auto; min-width: 0; }
+.holy summary:hover, .holy[open] > summary { color: inherit; }
+.holy summary:hover .holy-what, .holy[open] .holy-what { color: var(--color-accent); }
+.holy-what { overflow: hidden; min-width: 0; text-overflow: ellipsis; }   /* several names on one day: whole in the month */
+.holy-panel { left: calc(-1 * var(--space-5)); translate: none; width: 328px; }
+.month p { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0; margin: 0 0 var(--space-2); }
+.month strong { font: var(--weight-regular) var(--text-lead)/var(--leading-snug) var(--font-display); white-space: nowrap; }
+.month p button { display: grid; place-items: center; width: var(--size-hit); height: var(--size-hit); border: 0; background: none; color: var(--color-accent); cursor: pointer; }
+.month p button:first-child .arrow { rotate: 180deg; }
+.month p button:disabled { opacity: .3; cursor: default; }
+.month div { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; }
+.month abbr { display: grid; place-items: center; height: var(--space-6); color: var(--color-accent); font-size: var(--text-label); text-decoration: none; }
+.month div button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid transparent; border-radius: var(--radius-round); background: none; color: inherit; font: inherit; font-variant-numeric: lining-nums; opacity: .5; }
+/* A marked day is whole and gold, and can be chosen; today is ringed; the chosen day is filled. */
+.month div button.has { color: var(--color-accent); opacity: 1; cursor: pointer; }
+.month div button[aria-current] { border-color: var(--color-rule-on-dark); opacity: 1; }
+.month div button.has:hover { border-color: var(--color-accent); }
+.month div button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-text); opacity: 1; }
+.holy-days { margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--border-on-dark); }
+.holy-days > li + li { margin-top: var(--space-3); }
+.holy-days time { display: block; margin-bottom: var(--space-1); color: var(--color-accent); font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.holy-days ul li { line-height: var(--leading-snug); }
+.holy-days ul li + li { margin-top: var(--space-1); }
+.holy-days small { color: var(--color-accent); font-size: var(--text-label); white-space: nowrap; }
+.holy-days small::before { content: ''; display: inline-block; width: 3px; height: 3px; margin: 0 var(--space-2); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+.holy-none { margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--border-on-dark); opacity: .7; }
+.drop-panel .holy-more { justify-content: space-between; margin-top: var(--space-3); padding-top: var(--space-1); border-top: var(--border-on-dark); }
+
+/* Three photographs: the hall with its caption straight under it, the Deities in the middle, the kīrtan standing on
+   the Deities' lower edge. The first row is as high as the Deities' photograph; the caption runs on into the second. */
+.name-photos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--space-5); align-items: start; margin-top: var(--space-8); }
+.name-photos img { width: 100%; object-fit: cover; }
+.name-hall { grid-column: 1 / span 3; grid-row: 1 / span 2; }
+.name-hall img { aspect-ratio: 3 / 4; }
+.name-hall figcaption { max-width: 36ch; margin-top: var(--space-4); font-size: var(--text-small); }
+.name-deities { grid-column: 4 / span 6; grid-row: 1; aspect-ratio: 6 / 5; }
+.name-kirtan { grid-column: 10 / span 3; grid-row: 1; align-self: end; aspect-ratio: 3 / 4; object-position: 40% 50%; }
+/* The round announcement, laid over the corner of the Deities' photograph as on the poster. */
+.name-badge { grid-column: 9 / span 3; grid-row: 1; z-index: 1; justify-self: center; width: 288px; margin-top: calc(-1 * var(--space-8)); rotate: 6deg; }
+.name-badge strong { font-size: var(--text-lead); }
+/* In the site's colours the disc is gold, its words and its lotus the ink; ivory under the pointer. */
+.name-badge { background: var(--color-accent); color: var(--color-text); }
+.name-badge .emblem { color: inherit; }
+a.name-badge:hover { background: var(--color-text-on-dark); }
+
+/* ── The posters' paper rises under the photographs along the arc. On it, the events; beside them the daily schedule on
+   its plaque, a third of the page wide, on the deeper dark of the gifts of bhakti (variant/plaque.html). The two share two rows, one for their
+   titles and one for their lists, so both lists begin on one rule. ── */
+.agenda { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: var(--space-5); align-items: start; padding: var(--space-8) var(--gutter) var(--space-section); background: var(--color-bg); }
+.agenda h2 { font-size: var(--text-heading); }
+.agenda-upcoming { grid-column: 1 / span 8; grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; padding-right: var(--space-7); }
+/* The title and the way to all events on one line, over the list's rule. */
+.agenda-upcoming header { align-self: end; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-5); padding-bottom: var(--space-2); }
+.upcoming { border-top: 1px solid var(--color-text); }
+.agenda-upcoming .go:hover { color: var(--color-accent-ink); }
+
+/* A row: the day in the title's own face, month and weekday right beside it; what it is, and under that its hour and a line
+   about it; at the end its picture. The link holds the title and the line, on the row's own columns. */
+.upcoming li { display: grid; grid-template-columns: 188px auto minmax(0, 1fr) 112px; column-gap: 0; grid-template-rows: 1fr auto auto 1fr; align-items: center; min-height: 112px; padding: var(--space-3) 0; border-bottom: var(--border); }
+.upcoming time { grid-row: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.upcoming time b { grid-row: span 2; align-self: center; color: var(--color-text); font: var(--weight-regular) var(--text-numeral)/var(--leading-none) var(--font-display); }
+.upcoming time span { align-self: end; }
+.upcoming time span + span { align-self: start; }
+.upcoming a { grid-column: 2 / span 2; grid-row: 2 / span 2; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+.upcoming h3 { grid-column: 1 / -1; font-size: var(--text-title); transition: color var(--duration-fast) var(--ease-out); }
+.upcoming p, .upcoming-at { grid-row: 3; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.upcoming p { grid-column: 2; grid-row: 2; }
+.upcoming a:hover h3 { color: var(--color-accent-ink); }
+.upcoming-at { grid-column: 2; display: flex; align-items: center; gap: var(--space-2); margin-right: var(--space-4); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; pointer-events: none; }
+.upcoming-at::before, .upcoming li[data-kind="event"] p::before { content: ''; flex: none; width: 16px; height: 16px; background: var(--color-accent-ink); -webkit-mask: var(--icon-clock) center / contain no-repeat; mask: var(--icon-clock) center / contain no-repeat; }
+.upcoming li[data-kind="event"] p { display: flex; align-items: center; gap: var(--space-2); }   /* an announced event's line is its place */
+.upcoming li[data-kind="event"] p::before { -webkit-mask-image: var(--icon-pin); mask-image: var(--icon-pin); }
+.upcoming li[data-kind="day"] p { color: var(--color-accent-ink); }   /* a day of the calendar: what kind of day */
+/* The picture: a poster or a logo whole on paper; for a day of the calendar, the moon of that night on the dark ground. */
+.upcoming-thumb { grid-column: 4; grid-row: 1 / -1; margin-left: var(--space-4); position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.upcoming-thumb .moon { width: 40px; }
+.upcoming-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--color-bg); }
+.upcoming .is-today time b, .upcoming .is-today time span + span { color: var(--color-now); }
+.upcoming .is-today time span + span { letter-spacing: var(--tracking-label); text-transform: uppercase; }
+
+.agenda-upcoming, .plaque { scroll-margin-top: var(--space-7); }   /* what comes next and what goes on now lead here */
+.plaque { position: relative; grid-column: 9 / span 4; grid-row: 1 / span 2; display: grid; grid-template-rows: subgrid; padding: var(--space-7) var(--space-5) var(--space-6); background: var(--color-bg-deep); color: var(--color-text-on-dark); text-align: center; }
+.plaque h2 { align-self: end; padding-bottom: var(--space-4); font-size: var(--text-subheading); text-wrap: balance; }
+.plaque-open { margin-top: var(--space-3); color: var(--color-accent); font-size: var(--text-small); text-wrap: balance; }
+.plaque-open time { color: var(--color-text-on-dark); }
+.plaque-open time span { white-space: nowrap; }
+.day { border-top: var(--border-on-dark); text-align: left; }
+.day li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); align-items: center; padding: var(--space-3) 0; border-bottom: var(--border-on-dark); }
+.day strong { grid-column: 1; grid-row: 1; font-weight: var(--weight-regular); line-height: var(--leading-snug); }
+.day span { grid-column: 1; grid-row: 2; color: var(--color-accent); font-size: var(--text-label); line-height: var(--leading-snug); }
+.day time { grid-column: 2; grid-row: 1 / span 2; font-size: var(--text-small); white-space: nowrap; }
+/* Set by the script: the ārati going on now, and the next one. */
+.day :is(strong, li)[data-tag]::after { content: attr(data-tag); display: inline-block; margin-left: var(--space-3); padding: 0 var(--space-2); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); color: var(--color-accent); font: var(--text-label)/var(--leading-body) var(--font-text); letter-spacing: var(--tracking-caps); text-transform: uppercase; vertical-align: middle; }
+.day li[data-tag]::after { display: none; }   /* the row's own copy of the word: phones only */
+.day li.is-now strong { color: var(--color-accent); }
+.day li.is-now strong::after, .day li.is-now::after { background: var(--color-accent); color: var(--color-bg-deep); }
+.plaque-more { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-5); margin-top: var(--space-3); }
+.plaque-more a { color: var(--color-accent); }
+.plaque-more a:hover { color: var(--color-text-on-dark); }
+.plaque :focus-visible { outline-color: var(--color-text-on-dark); }
+
+/* ── The holy name, written large and drifting like a chant ── */
+.mantra { overflow: clip; padding: var(--space-5) 0 var(--space-7); color: color-mix(in srgb, var(--color-accent) 42%, var(--color-bg)); font: var(--weight-regular) var(--text-poster)/var(--leading-none) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; white-space: nowrap; }
+.mantra span { display: inline-block; animation: chant 120s linear infinite; }
+.mantra i { display: inline-block; width: .14em; height: .14em; margin: 0 var(--space-5); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+@keyframes chant { to { transform: translateX(-50%); } }
+
+/* ── Śrīla Prabhupāda ───────────────────────────────────── */
+.founder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: start; padding: var(--space-7) var(--gutter) var(--space-section); }
+.founder-quote { grid-column: 2 / -2; margin-bottom: var(--space-8); text-align: center; }
+.founder-quote p { font: italic var(--weight-regular) var(--text-heading)/var(--leading-snug) var(--font-devotional); text-wrap: balance; }
+.founder-quote figcaption { margin-top: var(--space-5); color: var(--color-accent-ink); }
+.founder-then { grid-column: 1 / span 5; grid-row: 2 / span 2; }
+.founder-then img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.founder-then figcaption { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-label); }
+.founder-copy { grid-column: 7 / span 6; grid-row: 2; padding-top: var(--space-5); }
+.founder-copy h2 { font-size: var(--text-heading); }
+.founder-role { margin-top: var(--space-4); color: var(--color-accent-ink); font-size: var(--text-small); line-height: var(--leading-snug); }
+.founder-role + p { max-width: 46ch; margin-top: var(--space-5); color: var(--color-text-muted); }
+.founder-copy ul { max-width: 46ch; margin-top: var(--space-6); border-top: var(--border); }
+.founder-copy li { border-bottom: var(--border); }
+.founder-copy .go { display: flex; justify-content: space-between; min-height: var(--size-control); font-size: var(--text-body); }
+.founder-copy .go:hover { color: var(--color-accent-ink); }
+.founder-portrait { grid-column: 7 / span 6; grid-row: 3; width: 100%; margin-top: var(--space-7); aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ── The Sunday Feast, taking part: blocks in the form the page chooses (feast.html, ways.html; parts.css). The first
+   stands right under the gifts of bhakti. ── */
+
+/* ── Moments: four photographs side by side from edge to edge, as on the live site, with a round of paper in their
+   middle: the lotus and the way to follow ── */
+.moments { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.moments img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.moments-follow { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-content: center; justify-items: center; gap: var(--space-2); width: 152px; aspect-ratio: 1; border-radius: var(--radius-round); background: var(--color-bg); color: var(--color-text); font-size: var(--text-label); line-height: var(--leading-snug); text-align: center; transition: scale var(--duration-fast) var(--ease-out); }
+.moments-follow .emblem { width: 40px; color: var(--color-accent-ink); }
+.moments-follow:hover { scale: 1.04; }
+
+/* ── Foot ───────────────────────────────────────────────── */
+.foot { display: grid; grid-template-columns: 136px minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-7) 0; padding: var(--space-9) var(--gutter) var(--space-6); background: var(--color-bg-dark); color: var(--color-text-on-dark); font-size: var(--text-small); }
+.foot-brand { width: 96px; color: var(--color-accent); }
+.foot > :is(address, div) { padding: 0 var(--space-6); border-left: var(--border-on-dark); }   /* a hairline before each column, as on home v3 */
+.foot h2 { margin-bottom: var(--space-3); color: var(--color-accent); font-family: var(--font-text); }
+.foot a:hover { color: var(--color-accent); }
+.foot address { text-wrap: balance; }
+.foot .hours { display: grid; gap: var(--space-1); }
+.foot .hours dt { color: var(--color-accent); font-size: var(--text-label); }
+.foot .hours dd + dt { margin-top: var(--space-2); }
+.foot-social { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-3); }
+.foot-social a, .foot-pages a, .foot div > a { display: inline-flex; align-items: center; min-height: var(--size-hit); }
+/* Its gold wave, that of the live site's footer, is drawn with the two of the facts (.now). */
+.foot-pages { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); padding-top: var(--space-5); }
+.foot-mantra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-7); padding-top: var(--space-6); border-top: var(--border-on-dark); color: var(--color-accent); text-align: center; }
+
+/* ── Narrower screens ───────────────────────────────────── */
+@media (max-width: 1240px) {
+  /* The facts no longer fit in one row: one under the other, each centred. */
+  .now { flex-direction: column; align-items: center; padding-block: var(--space-3); }
+  .now > :is(a, p), .now > .drop summary, .now-clock a { justify-content: center; min-height: var(--size-hit); }
+  .now > .drop { max-width: 100%; }
+  .holy-panel { left: 50%; translate: -50% 0; }
+  /* The two halves no longer fit beside the logo: the seven names stand in one line under it. */
+  .top-row > .menu, .top-end .menu { display: none; }
+  .top-end { justify-content: flex-end; align-self: start; margin-top: var(--space-2); }
+  .top-line { display: flex; grid-column: 1 / -1; overflow-x: auto; scrollbar-width: none; }
+  .top-line::-webkit-scrollbar { display: none; }
+  .top-line .menu { margin-inline: auto; }   /* centred while it fits; from its start once it has to scroll */
+  .top-line .menu ul { display: none; }      /* nothing to hover with here: each name leads to its first page */
+}
+@media (max-width: 900px) {
+  /* What, where and when no longer fit on one line: one under the other, without the dots. */
+  .name-what { flex-direction: column; gap: 0; }
+  .name-what > i { display: none; }
+  /* A list that opens takes its place in the page, so it covers nothing under it. */
+  .drop summary { justify-content: center; }
+  .drop-panel, .holy-panel { position: static; translate: none; width: auto; max-width: none; margin-bottom: var(--space-3); }
+}
+@media (max-width: 1050px) {
+  /* No room at the left of the arch for the longest name of a phase: the moon stands over the arch's left end. */
+  .name-sky { margin-top: var(--space-8); }
+  .name-moon { right: auto; bottom: calc(100% + var(--space-2)); left: 0; flex-direction: row; }
+  .agenda { display: block; }
+  .agenda-upcoming { padding-right: 0; }
+  .plaque { margin-top: var(--space-8); }
+  .founder-quote { grid-column: 1 / -1; }
+  .founder-then { grid-column: 1 / span 6; }
+  .founder-copy { grid-column: 8 / span 5; padding-top: 0; }
+  .founder-portrait { grid-column: 8 / span 5; }
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+  .foot > :is(address, div) { padding: 0; border-left: 0; }
+}
+@media (max-width: 700px) {
+  /* The logo moves to the left, the language and the Sunday Feast stay at the right; the line of names runs to both
+     edges of the screen and fades at its end, so it reads as one that scrolls. */
+  .season a { min-height: var(--size-hit); }
+  .season i { display: none; }   /* its name and its last day stand one over the other */
+  .top { padding: var(--space-4) var(--space-5) var(--space-2); }
+  .top-row { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .top-brand { --mark: 60px; grid-column: 1; }
+  .name-what { font-size: var(--text-body); }
+  .name-moon { gap: var(--space-2); }
+  .name-sky { margin-top: var(--space-7); }
+  .name-moon .moon { width: 32px; }
+  .now > :is(a, p), .now-clock a { flex-wrap: wrap; white-space: normal; text-align: center; }
+  .holy summary { flex-wrap: wrap; padding-block: var(--space-2); }
+  .holy-when { flex-basis: 100%; text-align: center; }
+  .holy-what { white-space: normal; text-align: center; }
+  .name-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-6); }
+  .name-photos > * { grid-row: auto; }
+  .name-hall { display: contents; }
+  .name-hall figcaption { grid-column: 1 / -1; order: 2; max-width: none; margin-top: var(--space-4); font-size: var(--text-body); }
+  .name-deities { grid-column: 1 / -1; order: -2; aspect-ratio: 5 / 4; }
+  .is-split-photos .name-deities { grid-row: 1; }   /* with the dark and the paper's edge behind it, in the first row */
+  .name-kirtan { grid-column: auto; }
+  .name-badge { grid-column: 1 / -1; order: -1; justify-self: end; width: 236px; margin: calc(-1 * var(--space-8)) 0 var(--space-3); font-size: var(--text-body); }
+  .name-badge strong { font-size: var(--text-small); }
+  .name-badge .emblem { width: 32px; }
+  /* The day over its month; the picture only where the event has one of its own. */
+  .upcoming li { grid-template-columns: 72px auto minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto auto 1fr; min-height: 0; padding-block: var(--space-4); }
+  .upcoming a { grid-row: 2 / span 3; }
+  .upcoming p { grid-column: 1 / -1; grid-row: 3; }   /* the line about it under its hour, at full width */
+  .upcoming time { grid-template-columns: minmax(0, 1fr); padding-right: var(--space-4); text-align: center; font-size: var(--text-label); }
+  .upcoming time b { grid-row: auto; }
+  .upcoming time span + span { display: none; }
+  .upcoming .is-today time span + span { display: block; letter-spacing: normal; text-transform: none; }
+  .upcoming .is-today time span:first-of-type { display: none; }
+  .upcoming h3 { font-size: var(--text-lead); }
+  .upcoming-thumb { width: 84px; }
+  .upcoming-thumb:has(.moon) { display: none; }
+  /* A phone has no room for the word after the name: the hour stands level with the name, the word under the hour. */
+  .day time { grid-row: 1; }
+  .day strong[data-tag]::after { display: none; }
+  .day li[data-tag]::after { display: block; grid-column: 2; grid-row: 2; justify-self: end; margin: 0; line-height: var(--leading-tight); }   /* no taller than the line beside it */
+  .founder { display: block; }
+  .founder-quote { margin-bottom: var(--space-7); }
+  .founder-quote p { font-size: var(--text-title); }
+  .founder-copy { padding-top: var(--space-6); }
+  .founder-portrait { margin-top: var(--space-6); }
+  .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .moments-follow { width: 132px; }
+  .foot { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-top: var(--space-8); }
+}

@@ -1,0 +1,100 @@
+/* Darśana: before the altar. Its three shrines stand side by side, each in the arch of the altar, and slide under the
+   screen over a slower backdrop; the dark at the ends stays with the screen, and one name, low in the middle, changes.
+   Under Their feet the arches dissolve into the page. Markup and script: _includes/darshan.html, which links this sheet,
+   so a page that carries the altar has its styles. Values from tokens.css only.
+   Where the altar stands is the page's to say, in custom properties set on any parent; the defaults suit the site's own pages:
+     --masthead  the height of a header that stands above the altar, which then fills the rest of the first screen (none)
+     --head      how far down the point of the middle arch stands: under a header laid over the altar (v3), or 16px
+     --shelf     what the page lays over the altar's foot (v3: its events and schedule), or 155px, so that the paper is whole there
+     --page      the colour of the page's paper, into which the foot dissolves (--color-bg) */
+
+.darshan {
+  --t: 0;     /* which shrine is in the middle: -1 left, 0 middle, 1 right, and everything between; set by the script */
+  --y: 0px;   /* how far the page has scrolled; set by the script. The layers sink by different shares of it. */
+  --h: calc(max(640px, 100svh) - var(--masthead, 0px));   /* the hero: the whole first screen, under the header if one stands above it */
+  --stand: calc(var(--h) - var(--shelf, 155px) - 46px);   /* the lowest Their feet may stand: 46px above the shelf, where v3's schedule plaque begins */
+  /* The middle arch: 860 wide for 1000 high, Their feet 77% down it (variant/arch.svg, and the pictures cut by it).
+     Their feet stand on that line and the arch's point under the top; never wider than 92% of the screen. */
+  --arch-h: min((var(--stand) - var(--head, var(--space-4))) / .77, 107vw);
+  --arch-w: calc(var(--arch-h) * .86);
+  --feet: var(--stand);                                   /* where Their feet stand, from the top */
+  --apex: calc(var(--feet) - var(--arch-h) * .77);        /* where the middle arch's point stands */
+  --aisle: var(--space-8);                                /* between two arches, where the arrow to the next one stands */
+  --step: calc(var(--arch-w) + var(--aisle));             /* from the middle of one arch to the middle of the next */
+  position: relative; isolation: isolate; height: var(--h); overflow: clip; background: var(--color-bg-dark); color: var(--color-text-on-dark);
+  --mist-top: calc(var(--feet) - 78px);   /* where the page begins to rise over the picture: its soft edge lies 160px lower in the middle, 82px under Their feet */
+}
+/* Far behind: the three photographs as one dark band, out of focus. It travels less than the shrines do, which gives the altar its depth.
+   Nothing here is blurred or masked by the browser: the band is made out of focus and the shrines are cut by their arches beforehand
+   (npm run photos), so sliding and scrolling only move pictures that are already drawn. */
+.darshan-backdrop { position: absolute; top: 0; left: 50%; z-index: 0; width: 180vw; max-width: none; height: 100%; translate: calc(-50% - var(--t) * 40vw) calc(var(--y) * .34); scale: 1 1.12; will-change: translate; }
+/* The three shrines side by side, as on the altar: each in its arch, Their forms at one size and Their feet on one line.
+   The middle arch is whole; the two beside it are the same arch on shorter jambs (--rise, their share of its height),
+   standing on the same floor. The next shrine's arch shows at the end of the screen. */
+.darshan-shrines { position: absolute; inset: 0; z-index: 1; overflow: clip; }
+.shrine { position: absolute; top: calc(var(--apex) + var(--arch-h) * (1 - var(--rise))); left: 50%; width: var(--arch-w); height: calc(var(--arch-h) * var(--rise)); translate: calc(-50% + (var(--i) - var(--t)) * var(--step)) calc(var(--y) * .2); will-change: translate; }
+.shrine img { width: 100%; height: 100%; }
+/* The same arch (variant/arch.svg) as a fine gold line, a little outside the picture: stretched over the shrine's box, it keeps its weight at any size. */
+.arch-line { position: absolute; top: calc(-1 * var(--space-2)); left: calc(-1 * var(--space-2)); width: calc(100% + 2 * var(--space-2)); height: calc(100% + var(--space-2)); overflow: visible; fill: none; stroke: var(--color-accent); stroke-width: 1.5px; pointer-events: none; }
+.arch-line path { vector-effect: non-scaling-stroke; }
+/* What stays with the screen: night under the menu, and the two ends dark, as the eye rests on the middle. */
+.darshan::before { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to right, var(--color-scrim), transparent 24%, transparent 76%, var(--color-scrim)), linear-gradient(var(--color-scrim) 30%, transparent) top / 100% 136px no-repeat; pointer-events: none; }
+/* Under Their feet the arches dissolve into the page: the page's own paper rises over them, along a level line that bends up
+   a little toward the two ends of the screen only (--mask-squircle-rise, 280px deep), and is whole below that. */
+.darshan::after { content: ''; position: absolute; inset: var(--mist-top) 0 0; z-index: 2; background: var(--page, var(--color-bg)); -webkit-mask: var(--mask-squircle-rise) top / 100% 280px no-repeat, linear-gradient(black, black) 0 279px / 100% 100% no-repeat; mask: var(--mask-squircle-rise) top / 100% 280px no-repeat, linear-gradient(black, black) 0 279px / 100% 100% no-repeat; pointer-events: none; }
+/* What a finger or a trackpad slides: three stops over the whole picture. */
+.darshan-track { position: absolute; inset: 0; z-index: 2; display: flex; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.darshan-track::-webkit-scrollbar { display: none; }
+.darshan-track i { flex: none; width: 100%; scroll-snap-align: center; }
+.darshan-track i:nth-child(2) { scroll-initial-target: nearest; }
+/* The name: low in the middle, between Their hands and Their feet, as the plate stands at the foot of the altar. One for each shrine, in one place. */
+.darshan-names { position: absolute; top: calc(var(--feet) - 38px); left: 50%; z-index: 3; translate: -50% calc(-100% + var(--y) * .08); will-change: translate; container-type: inline-size; display: grid; width: var(--arch-w); text-align: center; text-shadow: 0 0 18px var(--color-bg-dark), 0 1px 3px var(--color-bg-dark); pointer-events: none; }
+/* A soft shade under the words, so they read over the pattern of Their dresses. */
+.darshan-names::before { content: ''; position: absolute; inset: -30% 4%; z-index: -1; background: radial-gradient(closest-side, var(--color-scrim-soft) 20%, transparent); }
+.darshan-name { grid-area: 1 / 1; align-self: end; opacity: 0; visibility: hidden; transition: opacity var(--duration-slow) var(--ease-out), visibility var(--duration-slow); }
+.darshan-name.is-current { opacity: 1; visibility: visible; }
+.darshan h1, .altar-name { font-family: var(--font-display); font-weight: var(--weight-regular); line-height: var(--leading-tight); letter-spacing: normal; text-transform: none; white-space: nowrap; }
+.darshan h1 { font-size: min(var(--text-page-title), 7cqi); }
+.altar-name { font-size: min(var(--text-subheading), 4.6cqi); }
+.darshan-gloss { margin-top: var(--space-1); font: italic min(var(--text-lead), 3cqi)/var(--leading-snug) var(--font-devotional); }
+/* The site's own italic, Cormorant Garamond, has small letters a quarter shorter and a line a quarter narrower than the
+   proposals' Libre Baskerville (tokens.css, .variant): on the site's pages the line is set 1.3 times larger, so it reads
+   at the same size and takes the same share of the arch. */
+body:not(.variant) .darshan-gloss { font-size: min(var(--text-title), 3.9cqi); }
+/* The way to the other shrines: a gold arrow on each side of the middle arch, between it and the next, level with the middle
+   of Their forms; ivory under the pointer. Where the screen ends before the next arch, the arrow stays at the screen's edge. */
+.darshan-slide { --at: max(var(--space-2), calc(50% - var(--arch-w) / 2 - var(--aisle) / 2 - var(--size-control) / 2)); position: absolute; top: calc(var(--feet) - var(--arch-h) * .285); left: var(--at); z-index: 4; translate: 0 -50%; display: grid; place-items: center; width: var(--size-control); height: var(--size-control); padding: 0; border: 0; background: none; color: var(--color-accent); filter: drop-shadow(0 0 6px var(--color-bg-dark)) drop-shadow(0 1px 2px var(--color-bg-dark)); cursor: pointer; transition: color var(--duration-fast) var(--ease-out); }
+.darshan-slide .arrow { width: 32px; height: 32px; }
+.darshan-slide[value="1"] { right: var(--at); left: auto; }
+.darshan-slide[value="-1"] .arrow { rotate: 180deg; }
+.darshan-slide:hover { color: var(--color-text-on-dark); }
+.darshan-slide:focus-visible { outline-color: var(--color-text-on-dark); }
+.darshan-slide[hidden] { display: none; }   /* at the last shrine on a side, the script hides the arrow toward it; a page's own sheet may not say that hidden hides */
+@media (prefers-reduced-motion: no-preference) { .darshan-track { scroll-behavior: smooth; } }
+/* Without scripts the altar stands still on Rādhā-Manohara, the other two shrines showing at the ends. */
+@media (scripting: none) { .darshan-track, .darshan-slide { display: none; } }
+/* On a page of the site the altar carries the title, so the paragraph that opens the article under it is the lead
+   that follows a title there (site.css, .doc-head h1 + p). */
+.darshan ~ .doc .doc-head > p:first-child { color: var(--color-text); font-size: var(--text-lead); line-height: var(--leading-snug); }
+
+@media (max-width: 1050px) {
+  /* One arch to a screen, its nameplate beneath it, the next arch a screen away. With the header above it (--masthead), one screen. */
+  .darshan { --arch-h: min(62svh, 109vw); --apex: var(--space-4); --step: 100vw; --stage: calc(var(--apex) + var(--arch-h)); height: auto; min-height: calc(100svh - var(--masthead, 0px)); padding: var(--stage) 0 var(--space-10); }
+  .darshan::before, .darshan-backdrop { display: none; }
+  .darshan::after { inset: auto 0 0; height: 112px; background: linear-gradient(to bottom, transparent, var(--page, var(--color-bg))); -webkit-mask: none; mask: none; }   /* only the block's last stretch dissolves */
+  .shrine { translate: calc(-50% + (var(--i) - var(--t)) * var(--step)) 0; }
+  .darshan-track { bottom: auto; height: var(--stage); }
+  .darshan-names { position: static; translate: none; width: auto; padding: var(--space-5) var(--space-5) 0; text-shadow: none; }
+  .darshan-names::before { display: none; }
+  .darshan h1 { font-size: var(--text-heading); white-space: normal; }
+  .darshan h1 span { white-space: nowrap; }
+  .altar-name { font-size: var(--text-title); white-space: normal; text-wrap: balance; }
+  .darshan-gloss { font-size: var(--text-body); }
+  body:not(.variant) .darshan-gloss { font-size: var(--text-lead); }
+  .darshan-slide { top: calc(var(--apex) + var(--arch-h) * .56); }
+}
+@media (max-width: 700px) {
+  .darshan { padding-bottom: var(--space-9); }
+  /* The arch takes the whole width: the arrows stand in the two corners its shoulders leave free, over no part of the picture. */
+  .darshan-slide { --at: 0px; top: calc(var(--apex) + var(--space-7)); }
+}

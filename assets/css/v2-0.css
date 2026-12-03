@@ -1,0 +1,234 @@
+/* Home v2 as it stood on 30 November, on the posters' cream paper from the top: kept at /v2.0/
+   when v2 took the night intro. A copy of v2.css of that day.
+
+   "The name": the light poster. The domes of the altar, engraved, over the temple's
+   name in capitals across cream paper, photographs in a staggered row under the round sage announcement, and the
+   Sunday Feast as the poster's charcoal dome. Shared pieces in variant.css; values
+   from tokens.css only. */
+
+/* ── Top ────────────────────────────────────────────────── */
+.top { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; gap: var(--space-5); padding: var(--space-5) var(--gutter) var(--space-4); }
+.top-brand { display: grid; align-content: center; width: 56px; min-height: var(--size-hit); color: var(--color-accent-ink); }
+.top-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-5); font: var(--text-small)/var(--leading-snug) var(--font-display); }
+.top-menu a { display: inline-flex; align-items: center; min-height: var(--size-hit); white-space: nowrap; }
+.top-menu a:hover, .top-lang:hover { color: var(--color-accent-ink); }
+.top-lang { justify-self: end; display: grid; place-items: center; width: var(--size-hit); height: var(--size-hit); border: 1px solid var(--color-rule-gold); border-radius: var(--radius-round); font: var(--text-label)/var(--leading-none) var(--font-display); letter-spacing: var(--tracking-caps); }
+.top-lang:hover { border-color: currentColor; }
+
+/* ── The name ───────────────────────────────────────────── */
+.name { padding: 0 var(--gutter); }
+/* Over the name, the three domes that stand above the altar: the engraving of the temple's own poster (npm run domes), in the gold ink. */
+.name-domes { position: relative; width: min(100%, 620px); aspect-ratio: 930 / 448; margin: 0 auto; }   /* both plates of the engraving in the one ink */
+.name-domes::before, .name-domes::after { content: ''; position: absolute; inset: 0; background: var(--color-accent-ink); -webkit-mask: var(--ornament-domes) center / contain no-repeat; mask: var(--ornament-domes) center / contain no-repeat; }
+.name-domes::after { -webkit-mask-image: var(--ornament-domes-gold); mask-image: var(--ornament-domes-gold); }
+.name-line { container-type: inline-size; }
+.name h1 { font: var(--weight-regular) 10.2cqi/var(--leading-none) var(--font-display); text-align: center; white-space: nowrap; }
+/* The poster's second line: what, where, when, in capitals between drawn dots. */
+.name-what, .feast-when { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-5); font-family: var(--font-display); line-height: var(--leading-snug); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.name-what { margin-top: var(--space-3); color: var(--color-accent-ink); font-size: var(--text-lead); }
+:is(.name-what, .feast-when) span + span::before { content: ''; display: inline-block; width: 5px; height: 5px; margin-right: var(--space-5); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+
+/* Three facts for today, between hairlines. */
+.now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-5); margin-top: var(--space-6); border-block: var(--border); font-size: var(--text-small); }
+.now p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); min-height: var(--space-8); }
+.now p:nth-child(2) { justify-content: center; }
+.now p:last-child { justify-content: flex-end; }
+.now .fact { color: var(--color-accent-ink); }
+.now .go:hover { color: var(--color-accent-ink); }
+
+.name-photos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: start; margin-top: var(--space-8); }
+.name-photos > * { grid-row: 1; }
+.name-photos img { width: 100%; object-fit: cover; }
+.name-hall { grid-column: 1 / span 3; }
+.name-hall img { aspect-ratio: 3 / 4; }
+.name-hall figcaption { max-width: 36ch; margin-top: var(--space-5); color: var(--color-text-muted); font-size: var(--text-small); }
+.name-deities { grid-column: 4 / span 6; aspect-ratio: 6 / 5; }
+.name-kirtan { grid-column: 10 / span 3; margin-top: var(--space-8); aspect-ratio: 3 / 4; object-position: 40% 50%; }
+/* The round announcement, laid over the corner of the Deities' photograph as on the poster. */
+.name-badge { grid-column: 9 / span 3; z-index: 1; justify-self: center; width: 288px; margin-top: calc(-1 * var(--space-8)); rotate: 6deg; }
+.name-badge strong { font-size: var(--text-lead); }
+
+/* ── Coming up, and the temple day: two lists on one row rhythm ── */
+.agenda { display: grid; grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); grid-template-rows: auto auto; gap: 0 7%; padding: var(--space-section) var(--gutter); }
+.agenda > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-items: start; }
+.agenda h2 { align-self: end; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-text); font-size: var(--text-heading); }
+.agenda .go { margin-top: var(--space-3); }
+.agenda .go:hover { color: var(--color-accent-ink); }
+.agenda li { min-height: 96px; border-bottom: var(--border); }
+
+.upcoming li { display: grid; grid-template-columns: 196px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-5); padding: var(--space-3) 0; }
+.upcoming time { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: var(--space-4); color: var(--color-text-muted); font-size: var(--text-label); line-height: var(--leading-snug); }
+.upcoming time b { grid-row: span 2; align-self: center; color: var(--color-text); font: var(--weight-regular) var(--text-numeral)/var(--leading-none) var(--font-numeral); }
+.upcoming time span { align-self: end; }
+.upcoming time span + span { align-self: start; }
+.upcoming h3 { font-size: var(--text-title); transition: color var(--duration-fast) var(--ease-out); }
+.upcoming p { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.upcoming a:hover h3 { color: var(--color-accent-ink); }
+.upcoming-at { font-size: var(--text-small); white-space: nowrap; }
+.upcoming .is-today time b, .upcoming .is-today time span + span { color: var(--color-now); }
+.upcoming .is-today time span + span { letter-spacing: var(--tracking-label); text-transform: uppercase; }
+
+.day li { display: grid; grid-template-columns: 156px minmax(0, 1fr); column-gap: var(--space-4); align-content: center; padding: var(--space-3) 0; }
+.day time { grid-row: span 2; align-self: center; color: var(--color-text-muted); font-size: var(--text-small); white-space: nowrap; }
+.day strong { font-size: var(--text-lead); font-weight: var(--weight-regular); line-height: var(--leading-snug); }
+.day span { grid-column: 2; color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+
+/* ── Six ways in: tall photographs; the one under the pointer widens ── */
+.doors { padding: 0 var(--gutter) var(--space-8); }
+.doors h2 { margin-bottom: var(--space-6); font-size: var(--text-heading); }
+.doors ul { display: flex; gap: var(--space-2); }
+.doors li { flex: 1 1 0; min-width: 0; transition: flex-grow var(--duration-slow) var(--ease-out); }
+.doors li:is(:hover, :focus-within) { flex-grow: 1.9; }
+.doors img { width: 100%; height: clamp(340px, 36vw, 500px); object-fit: cover; }
+.doors h3 { margin-top: var(--space-4); font-size: var(--text-lead); white-space: nowrap; }
+.doors p { min-height: 2.8em; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.doors a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── The holy name, written large and drifting like a chant ── */
+.mantra { overflow: clip; padding: var(--space-5) 0 var(--space-7); color: var(--color-ghost); font: var(--weight-regular) var(--text-poster)/var(--leading-none) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; white-space: nowrap; }
+.mantra span { display: inline-block; animation: chant 120s linear infinite; }
+.mantra i { display: inline-block; width: .14em; height: .14em; margin: 0 var(--space-5); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+@keyframes chant { to { transform: translateX(-50%); } }
+
+/* ── Śrīla Prabhupāda ───────────────────────────────────── */
+.founder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: start; padding: var(--space-7) var(--gutter) var(--space-section); }
+.founder-quote { grid-column: 2 / -2; margin-bottom: var(--space-8); text-align: center; }
+.founder-quote p { font: italic var(--weight-regular) var(--text-heading)/var(--leading-snug) var(--font-devotional); text-wrap: balance; }
+.founder-quote figcaption { margin-top: var(--space-5); color: var(--color-accent-ink); }
+.founder-then { grid-column: 1 / span 5; grid-row: 2 / span 2; }
+.founder-then img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.founder-then figcaption { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-label); }
+.founder-copy { grid-column: 7 / span 6; grid-row: 2; padding-top: var(--space-5); }
+.founder-copy h2 { font-size: var(--text-heading); }
+.founder-role { margin-top: var(--space-4); color: var(--color-accent-ink); font-size: var(--text-small); line-height: var(--leading-snug); }
+.founder-role + p { max-width: 46ch; margin-top: var(--space-5); color: var(--color-text-muted); }
+.founder-copy ul { max-width: 46ch; margin-top: var(--space-6); border-top: var(--border); }
+.founder-copy li { border-bottom: var(--border); }
+.founder-copy .go { display: flex; justify-content: space-between; min-height: var(--size-control); font-size: var(--text-body); }
+.founder-copy .go:hover { color: var(--color-accent-ink); }
+.founder-portrait { grid-column: 7 / span 6; grid-row: 3; width: 100%; margin-top: var(--space-7); aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* ── The gifts of bhakti ────────────────────────────────── */
+.gifts { padding: 0 var(--gutter) var(--space-section); }
+.gifts h2 { margin-bottom: var(--space-6); font-size: var(--text-heading); }
+.gifts li { border-top: var(--border); }
+.gifts li:last-child { border-bottom: var(--border); }
+.gifts a { display: grid; grid-template-columns: 220px minmax(0, 4fr) minmax(0, 5fr) 32px; align-items: center; gap: var(--space-2) var(--space-7); padding: var(--space-5) 0; }
+.gifts img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.gifts h3 { font-size: var(--text-subheading); letter-spacing: var(--tracking-title); text-transform: uppercase; transition: translate var(--duration-slow) var(--ease-out); }
+.gifts p { max-width: 44ch; color: var(--color-text-muted); }
+.gifts .arrow { width: 28px; height: 28px; color: var(--color-accent-ink); }
+.gifts a:hover h3 { translate: var(--space-4) 0; }
+
+/* ── Sunday Feast: the poster. The hall, and the charcoal dome rising over it ── */
+.feast { container-type: inline-size; }
+.feast-photo { width: 100%; height: clamp(340px, 46vw, 660px); object-fit: cover; object-position: 50% 58%; }
+.feast-band { position: relative; margin-top: calc(-1 * var(--dome) - var(--space-7)); padding: calc(var(--dome) + var(--space-5)) var(--gutter) var(--space-9); border-radius: var(--radius-dome); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.feast h2 { font: var(--weight-regular) min(var(--text-poster), 9.4cqi)/var(--leading-none) var(--font-display); }
+.feast-when { margin-top: var(--space-4); color: var(--color-accent); font-size: var(--text-title); }
+.feast .trio { margin-top: var(--space-7); }
+.feast-free { max-width: 46ch; margin: var(--space-7) auto 0; }
+.feast .pill { margin-top: var(--space-5); background: var(--color-text-on-dark); color: var(--color-text); }
+.feast .pill:hover { background: var(--color-accent); }
+
+/* ── Take part ──────────────────────────────────────────── */
+.join { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-6); padding: var(--space-8) var(--gutter); }
+.join h2 { font-size: var(--text-heading); }
+.join ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.join li { border-left: var(--border); }
+.join a { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-2); height: 100%; min-height: 128px; padding: var(--space-1) var(--space-5); }
+.join h3 { font-size: var(--text-title); }
+.join p { color: var(--color-text-muted); font-size: var(--text-small); }
+.join .arrow { color: var(--color-accent-ink); }
+.join a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── Moments, with the poster's gold disc in its charcoal ring ── */
+.moments { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-1); padding-block: var(--space-1); }
+.moments img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.moments-follow { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-content: center; justify-items: center; gap: var(--space-2); width: 168px; aspect-ratio: 1; border: 10px solid var(--color-bg-dark); border-radius: var(--radius-round); background: var(--color-accent); color: var(--color-text); font-size: var(--text-label); line-height: var(--leading-snug); text-align: center; transition: scale var(--duration-fast) var(--ease-out); }
+.moments-follow .emblem { width: 40px; }
+.moments-follow:hover { scale: 1.04; }
+
+/* ── Foot ───────────────────────────────────────────────── */
+.foot { display: grid; grid-template-columns: 136px minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-7) var(--space-7); padding: var(--space-9) var(--gutter) var(--space-6); background: var(--color-bg-dark); color: var(--color-text-on-dark); font-size: var(--text-small); }
+.foot-brand { width: 96px; color: var(--color-accent); }
+.foot h2 { margin-bottom: var(--space-3); color: var(--color-accent); font-family: var(--font-text); }
+.foot a:hover { color: var(--color-accent); }
+.foot address { text-wrap: balance; }
+.foot .hours { display: grid; gap: var(--space-1); }
+.foot .hours dt { color: var(--color-accent); font-size: var(--text-label); }
+.foot .hours dd + dt { margin-top: var(--space-2); }
+.foot-social { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-3); }
+.foot-social a, .foot-pages a, .foot div > a { display: inline-flex; align-items: center; min-height: var(--size-hit); }
+.foot-pages { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); padding-top: var(--space-5); border-top: var(--border-on-dark); }
+.foot-mantra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-7); padding-top: var(--space-6); border-top: var(--border-on-dark); color: var(--color-accent); text-align: center; }
+
+/* ── Narrower screens ───────────────────────────────────── */
+@media (max-width: 1050px) {
+  .top { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+  .top-menu { grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+  .agenda { display: block; }
+  .agenda > div { display: block; }
+  .agenda > div + div { margin-top: var(--space-8); }
+  .doors ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-2); }
+  .doors img { height: auto; aspect-ratio: 3 / 4; }
+  .doors p { min-height: 0; }
+  .gifts a { grid-template-columns: 168px minmax(0, 1fr) 32px; column-gap: var(--space-6); }
+  .gifts img { grid-row: span 2; }
+  .gifts p { grid-column: 2; }
+  .gifts .arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .founder-quote { grid-column: 1 / -1; }
+  .founder-then { grid-column: 1 / span 6; }
+  .founder-copy { grid-column: 8 / span 5; padding-top: 0; }
+  .founder-portrait { grid-column: 8 / span 5; }
+    .join { grid-template-columns: minmax(0, 1fr); }
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .name-what { flex-direction: column; align-items: center; font-size: var(--text-body); }
+  .name-what span + span::before { display: none; }
+  .now { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-2); }
+  .now p, .now p:nth-child(2), .now p:last-child { justify-content: flex-start; min-height: var(--size-hit); }
+  .name-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-6); }
+  .name-photos > * { grid-row: auto; }
+  .name-hall { display: contents; }
+  .name-hall figcaption { grid-column: 1 / -1; order: 2; max-width: none; margin-top: var(--space-4); font-size: var(--text-body); }
+  .name-deities { grid-column: 1 / -1; order: -2; aspect-ratio: 5 / 4; }
+  .name-kirtan { grid-column: auto; margin-top: 0; }
+  .name-badge { grid-column: 1 / -1; order: -1; justify-self: end; width: 236px; margin: calc(-1 * var(--space-8)) 0 var(--space-3); background: var(--sage-deep); font-size: var(--text-body); }
+  .name-badge strong { font-size: var(--text-small); }
+  .name-badge .emblem { width: 32px; }
+  .agenda li { min-height: 0; }
+  .upcoming li { grid-template-columns: 76px minmax(0, 1fr); column-gap: var(--space-4); align-items: start; padding-block: var(--space-4); }
+  .upcoming time { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .upcoming time b { grid-row: auto; }
+  .upcoming time span + span { display: none; }
+  .upcoming .is-today time span + span { display: block; letter-spacing: normal; text-transform: none; }
+  .upcoming .is-today time span:first-of-type { display: none; }
+  .upcoming h3 { font-size: var(--text-lead); }
+  .upcoming-at { grid-column: 2; }
+  .day li { grid-template-columns: minmax(0, 1fr); }
+  .day time { grid-row: auto; }
+  .day span { grid-column: 1; }
+  .doors ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doors h3 { white-space: normal; }
+  .founder { display: block; }
+  .founder-quote { margin-bottom: var(--space-7); }
+  .founder-quote p { font-size: var(--text-title); }
+  .founder-copy { padding-top: var(--space-6); }
+  .founder-portrait { margin-top: var(--space-6); }
+  .gifts a { grid-template-columns: 96px minmax(0, 1fr); column-gap: var(--space-4); }
+  .gifts img { aspect-ratio: 1; }
+  .gifts h3 { font-size: var(--text-title); }
+  .gifts .arrow { display: none; }
+  .feast-band { margin-top: calc(-1 * var(--dome) - var(--space-5)); padding-bottom: var(--space-8); }
+  .feast-when { flex-direction: column; font-size: var(--text-lead); }
+  .feast-when span + span::before { display: none; }
+  .join ul { grid-template-columns: minmax(0, 1fr); }
+  .join li { border-left: 0; border-top: var(--border); }
+  .join a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; min-height: 0; padding: var(--space-4) 0; }
+  .join .arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .moments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .moments-follow { width: 148px; border-width: 8px; }
+  .foot { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-top: var(--space-8); }
+}

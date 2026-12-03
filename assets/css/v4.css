@@ -1,0 +1,240 @@
+/* Home v4, "the day": today's page of the temple, in the hand of the temple's posters.
+   Flat cream, Marcellus capitals, the principal photographs in arches, sage for what is on,
+   and a charcoal dome to close. Shared pieces in variant.css; values from tokens.css only. */
+
+/* ── Top: what and where, the name, the menu ────────────── */
+.top-strip { display: flex; align-items: center; gap: var(--space-5); min-height: var(--size-hit); padding: 0 var(--gutter); border-bottom: var(--border); font-size: var(--text-label); }
+.top-strip .fact { display: flex; margin-right: auto; color: var(--color-accent-ink); }
+.top-strip .fact span + span::before, .feast-when span + span::before, .foot-mantra > span + span::before { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 var(--space-4); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+.top-phone, .top-lang { display: inline-flex; align-items: center; min-height: var(--size-hit); }
+.top-lang { padding-left: var(--space-5); border-left: var(--border); letter-spacing: var(--tracking-caps); }
+.top-phone:hover, .top-lang:hover, .top-menu a:hover { color: var(--color-accent-ink); }
+.top-plate { display: flex; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-5) var(--gutter) var(--space-4); }
+.top-plate .emblem { flex: none; width: 52px; color: var(--color-accent-ink); }
+.top-plate h1 { font-size: var(--text-heading); white-space: nowrap; }
+.top-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-5); margin: 0 var(--gutter); border-block: var(--border); font: var(--text-label)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.top-menu a { display: inline-flex; align-items: center; min-height: var(--size-control); white-space: nowrap; }
+
+/* ── The arch: the frame of every principal photograph ──── */
+.arch { display: block; overflow: hidden; border-radius: var(--radius-arch); }
+.arch img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--duration-slow) var(--ease-out); }
+
+/* ── Today: the date, the moon, the hours, the day's āratis; the Deities beside them ── */
+.today { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; column-gap: 6%; align-items: start; padding: var(--space-7) var(--gutter) var(--space-section); }
+.today > * { grid-column: 1; }
+.today-head { container-type: inline-size; display: grid; justify-items: start; row-gap: var(--space-4); }
+.leaf-date { display: grid; grid-template-columns: auto auto; column-gap: var(--space-5); align-items: center; white-space: nowrap; }
+.leaf-date b { grid-row: span 2; font: var(--weight-regular) 24cqi/var(--leading-none) var(--font-numeral); font-variant-numeric: lining-nums; }
+.leaf-date span { align-self: end; font-size: var(--text-heading); }
+.leaf-date span + span { align-self: start; color: var(--color-accent-ink); }
+
+/* The moon as the posters' medallion: a gold disc in a charcoal ring, the shadow in charcoal. */
+.moon { display: flex; align-items: center; gap: var(--space-4); }
+.moon svg { flex: none; width: 44px; height: 44px; overflow: visible; color: var(--color-accent); }
+.moon-shadow { fill: var(--color-bg-dark); stroke: var(--color-bg-dark); stroke-width: 5; }
+.moon small { display: block; color: var(--color-accent-ink); font-size: var(--text-label); letter-spacing: var(--tracking-label); line-height: var(--leading-snug); text-transform: uppercase; }
+.moon span { display: block; font: italic var(--weight-regular) var(--text-lead)/var(--leading-snug) var(--font-devotional); }
+
+.today-open { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-4); min-height: var(--space-8); margin-top: var(--space-5); border-top: 1px solid var(--color-text); border-bottom: var(--border); }
+.today-open .fact { color: var(--color-accent-ink); }
+.today-open .go { margin-left: auto; }
+.today-open .go:hover, .today-more:hover, .ahead header .go:hover { color: var(--color-accent-ink); }
+
+.today-day li { display: grid; grid-template-columns: 212px auto minmax(0, 1fr) auto; column-gap: var(--space-5); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--border); }
+.today-day time { font-size: var(--text-lead); line-height: var(--leading-snug); white-space: nowrap; }
+.today-day strong { font: var(--weight-regular) var(--text-lead)/var(--leading-snug) var(--font-text); }
+.today-day li > span { color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+/* Set by the script at the end of the page: the row going on now and the next one turn sage,
+   and carry a tag that reads "Now" (filled) or "Next" (outlined). */
+.today-day li[data-tag]::after { content: attr(data-tag); grid-column: -2; align-self: center; padding: var(--space-1) var(--space-3); border: 1px solid var(--color-now); border-radius: var(--radius-pill); color: var(--color-now); font-size: var(--text-label); letter-spacing: var(--tracking-caps); line-height: var(--leading-snug); text-transform: uppercase; white-space: nowrap; }
+.today-day :is(.is-now, .is-next) :is(time, strong) { color: var(--color-now); }
+.today-day .is-now :is(time, strong) { font-weight: var(--weight-bold); }
+.today-day li.is-now::after { background: var(--color-now); color: var(--color-text-on-dark); }
+.today-more { justify-self: start; margin-top: var(--space-2); color: var(--color-text-muted); }
+
+.today-altar { grid-column: 2; grid-row: 1 / span 4; }
+.today-arch { position: relative; }
+.today-altar .arch { aspect-ratio: 4 / 5.2; }
+.today-altar img { object-position: 50% 18%; }
+/* The posters' round announcement, laid over the foot of the arch and turned a little. */
+.today-altar .badge { position: absolute; top: calc(-1 * var(--space-5)); left: -76px; width: 212px; padding: var(--space-5); background: var(--color-now); font-size: var(--text-body); rotate: -6deg; }
+.today-altar .badge strong { font-size: var(--text-small); }
+.today-altar .badge .emblem { width: 32px; margin-bottom: 0; }
+.today-altar .badge:hover { background: var(--color-bg-dark); }
+.today-altar figcaption { display: grid; justify-items: end; margin-top: var(--space-5); text-align: right; }
+.today-altar figcaption strong { font: var(--weight-regular) var(--text-title)/var(--leading-snug) var(--font-display); }
+.today-altar .go { color: var(--color-text-muted); }
+.today-altar .go:hover { color: var(--color-accent-ink); }
+
+/* ── Coming up: five leaves of the calendar ─────────────── */
+.ahead { padding: 0 var(--gutter) var(--space-section); }
+.ahead header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-5); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-text); }
+.ahead h2, .doors h2, .gifts h2, .join h2 { font-size: var(--text-heading); }
+.ahead header .go { color: var(--color-text-muted); }
+.upcoming { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: var(--border); }
+.upcoming li { display: grid; grid-template-rows: auto 1fr auto; row-gap: var(--space-4); padding: var(--space-5) var(--space-5) var(--space-4); border-left: var(--border); }
+.upcoming li:first-child { padding-left: 0; border-left: 0; }
+.upcoming li:last-child { padding-right: 0; }
+.upcoming time { display: flex; flex-wrap: wrap; column-gap: var(--space-1); color: var(--color-text-muted); font-size: var(--text-label); line-height: var(--leading-snug); }
+.upcoming time b { flex: 0 0 100%; margin-bottom: var(--space-2); color: var(--color-text); font: var(--weight-regular) var(--text-display)/var(--leading-none) var(--font-numeral); font-variant-numeric: lining-nums; }
+.upcoming time span + span::before { content: '·\00a0'; }
+.upcoming h3 { font-size: var(--text-lead); line-height: var(--leading-snug); transition: color var(--duration-fast) var(--ease-out); }
+.upcoming p { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.upcoming a:hover h3 { color: var(--color-accent-ink); }
+.upcoming-at { font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums; }
+.upcoming .is-today time b, .upcoming .is-today time span + span { color: var(--color-now); }
+.upcoming .is-today time span + span { letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+
+/* ── Six ways in, each through an arch, with a capital label as under the posters' icons ── */
+.doors { padding: 0 var(--gutter) var(--space-section); }
+.doors h2 { margin-bottom: var(--space-6); }
+.doors ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); text-align: center; }
+.doors .arch { aspect-ratio: 3 / 4.6; }
+.doors h3 { margin-top: var(--space-4); font-size: var(--text-body); letter-spacing: var(--tracking-title); line-height: var(--leading-snug); text-transform: uppercase; transition: color var(--duration-fast) var(--ease-out); }
+.doors p { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.doors a:hover .arch img { scale: 1.06; }
+.doors a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── Śrīla Prabhupāda: his words and their source, his picture, his name ── */
+.founder { display: grid; justify-items: center; padding: var(--space-section) var(--gutter); background: var(--color-bg-warm); text-align: center; }
+.founder-quote p { max-width: 21em; font: italic var(--weight-regular) var(--text-heading)/var(--leading-snug) var(--font-devotional); text-wrap: balance; }
+.founder-quote figcaption { margin-top: var(--space-5); color: var(--color-accent-ink); }
+.founder-photo { width: min(100%, 360px); margin-top: var(--space-7); }
+.founder-photo .arch { aspect-ratio: 3 / 4.1; }
+.founder-photo img { object-position: 50% 32%; }
+.founder-photo figcaption { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-label); }
+.founder h2 { margin-top: var(--space-7); font-size: var(--text-page-title); }
+.founder-role { margin-top: var(--space-3); color: var(--color-accent-ink); font-size: var(--text-small); line-height: var(--leading-snug); }
+.founder-text { max-width: 52ch; margin-top: var(--space-5); color: var(--color-text-muted); }
+.founder ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-7); margin-top: var(--space-4); }
+.founder .go { font-size: var(--text-body); }
+.founder .go:hover { color: var(--color-accent-ink); }
+
+/* ── The gifts of bhakti: four tall photographs in a row, a capital name under each ── */
+.gifts { padding: var(--space-section) var(--gutter); }
+.gifts h2 { margin-bottom: var(--space-6); }
+.gifts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-7) var(--space-5); }
+.gifts a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); align-items: center; }
+.gifts img { grid-column: 1 / -1; width: 100%; margin-bottom: var(--space-4); aspect-ratio: 4 / 5; object-fit: cover; }
+.gifts h3 { font-size: var(--text-subheading); letter-spacing: var(--tracking-title); text-transform: uppercase; transition: color var(--duration-fast) var(--ease-out); }
+.gifts .arrow { width: 24px; height: 24px; color: var(--color-accent-ink); }
+.gifts p { grid-column: 1 / -1; margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--text-small); }
+.gifts a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── Sunday Feast: an invitation inside a double gold rule ── */
+.feast { padding: 0 var(--gutter) var(--space-section); }
+.feast-card { container-type: inline-size; position: relative; max-width: 1040px; margin: 0 auto; padding: var(--space-8) 7%; border: 1px solid var(--color-rule-gold); background: var(--color-bg-warm); text-align: center; }
+.feast-card::before { content: ''; position: absolute; inset: 7px; border: 1px solid var(--color-rule-gold); pointer-events: none; }
+.feast-card > .emblem { width: 48px; margin: 0 auto var(--space-5); color: var(--color-accent-ink); }
+.feast h2 { font: var(--weight-regular) min(var(--text-poster), 8.4cqi)/var(--leading-none) var(--font-display); letter-spacing: var(--tracking-title); }
+.feast-when { margin-top: var(--space-4); color: var(--color-accent-ink); font: var(--text-title)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-title); text-transform: uppercase; }
+.feast-when span { display: inline-block; }
+.feast-photo { width: 100%; margin: var(--space-7) 0 var(--space-6); aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 64%; }
+.feast-program { max-width: 520px; margin: 0 auto; border-top: var(--border); text-align: left; }
+.feast-program li { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: var(--space-5); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--border); }
+.feast-program time { font-size: var(--text-lead); line-height: var(--leading-snug); white-space: nowrap; }
+.feast-program span { line-height: var(--leading-snug); }
+.feast-free { margin-top: var(--space-6); color: var(--color-text-muted); }
+.feast .pill { margin-top: var(--space-5); }
+
+/* ── Take part ──────────────────────────────────────────── */
+.join { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-6); padding: 0 var(--gutter) var(--space-section); }
+.join ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); }
+.join li { border-top: 1px solid var(--color-text); }
+.join a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-4); padding: var(--space-4) 0; }
+.join h3 { font-size: var(--text-title); transition: color var(--duration-fast) var(--ease-out); }
+.join p { grid-column: 1; color: var(--color-text-muted); font-size: var(--text-small); }
+.join .arrow { grid-column: 2; grid-row: 1; align-self: center; color: var(--color-accent-ink); }
+.join a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── Moments ────────────────────────────────────────────── */
+.moments { padding-bottom: var(--space-8); }
+.moments header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-5); padding: 0 var(--gutter) var(--space-3); }
+.moments h2 { font-size: var(--text-subheading); }
+.moments .go:hover { color: var(--color-accent-ink); }
+.moments div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-1); }
+.moments img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* ── Foot: charcoal rising out of the cream as a dome, as the light poster ends ── */
+.foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); padding: calc(var(--dome) + var(--space-6)) var(--gutter) var(--space-6); border-radius: var(--radius-dome); background: var(--color-bg-dark); color: var(--color-text-on-dark); font-size: var(--text-small); }
+.foot-brand { grid-column: 1 / -1; justify-self: center; width: 96px; color: var(--color-accent); }
+.foot h2 { margin-bottom: var(--space-3); color: var(--color-accent); font-family: var(--font-text); }
+.foot a:hover { color: var(--color-accent); }
+.foot .hours { display: grid; gap: var(--space-1); }
+.foot .hours dt { color: var(--color-accent); font-size: var(--text-label); }
+.foot .hours dd + dt { margin-top: var(--space-2); }
+.foot-social { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.foot-social a, .foot-pages a, .foot div > a { display: inline-flex; align-items: center; min-height: var(--size-hit); }
+.foot-pages { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); padding-top: var(--space-5); border-top: var(--border-on-dark); }
+.foot-mantra { grid-column: 1 / -1; padding-top: var(--space-6); border-top: var(--border-on-dark); color: var(--color-accent); text-align: center; }
+.foot-mantra span { display: inline-block; }
+.foot-mantra span span + span::before { content: none; }
+
+/* ── Narrower screens ───────────────────────────────────── */
+@media (max-width: 1250px) {
+  .today-day li { grid-template-columns: 212px minmax(0, 1fr) auto; }
+  .today-day li > span { grid-column: 2; grid-row: 2; }
+  .today-day li[data-tag]::after { grid-column: 1; grid-row: 2; justify-self: start; margin-top: var(--space-1); }
+  /* Smaller cream words need the deeper sage, which the announcement already has. */
+  .today-altar .badge { top: calc(-1 * var(--space-6)); left: -88px; width: 188px; padding: var(--space-4); font-size: var(--text-small); }
+  /* Narrow leaves: month and weekday on their own lines, so no line starts with the dot. */
+  .upcoming time span { flex: 0 0 100%; }
+  .upcoming time span + span::before { content: none; }
+}
+@media (max-width: 1050px) {
+  .top-menu { flex-wrap: nowrap; justify-content: flex-start; justify-content: safe center; overflow-x: auto; margin: 0; padding: 0 var(--gutter); scrollbar-width: none; }
+  .doors ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gifts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gifts img { aspect-ratio: 1; }
+  .join { grid-template-columns: minmax(0, 1fr); }
+  .foot-mantra > span { display: block; }
+  .foot-mantra > span + span::before { content: none; }
+}
+@media (max-width: 860px) {
+  /* One column, in the order of the page: date, hours, the Deities, then the day. */
+  .today { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .today-altar { grid-column: 1; grid-row: auto; width: min(100%, 520px); margin: var(--space-6) auto var(--space-5); }
+  .today-altar .arch { aspect-ratio: 4 / 5; }
+  .today-altar .badge { position: relative; top: auto; left: auto; width: 212px; margin: var(--space-3) 0 0 auto; padding: var(--space-5); font-size: var(--text-body); }
+  .today-arch { display: grid; }
+  .leaf-date b { font-size: 16cqi; }
+}
+@media (max-width: 800px) {
+  .upcoming { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+  .upcoming li, .upcoming li:first-child, .upcoming li:last-child { grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto; gap: var(--space-1) var(--space-4); padding: var(--space-4) 0; border-left: 0; border-bottom: var(--border); }
+  .upcoming time { grid-row: 1 / span 2; display: block; }
+  .upcoming time b { display: block; margin-bottom: var(--space-1); }
+  .upcoming time span { display: block; }
+  .upcoming time span + span::before { content: none; }
+  .upcoming-at { grid-column: 2; }
+}
+@media (max-width: 700px) {
+  .top-strip .fact span + span, .top-phone { display: none; }
+  .top-plate .emblem { width: 40px; }
+  .top-plate h1 { font-size: var(--text-title); }
+  .today { padding-top: var(--space-6); }
+  .leaf-date b { font-size: 24cqi; }
+  .leaf-date { column-gap: var(--space-4); }
+  .leaf-date span { font-size: var(--text-subheading); }
+  .today-open { padding-block: var(--space-2); }
+  .today-open .go { margin-left: 0; }
+  .today-day li { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); }
+  .today-day time { grid-column: 1; font-size: var(--text-body); }
+  .today-day strong { grid-column: 1; }
+  .today-day li > span { grid-column: 1; grid-row: 3; }
+  .today-day li[data-tag]::after { grid-column: 2; grid-row: 1 / span 3; justify-self: end; margin-top: 0; }
+  .doors ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gifts ul { column-gap: var(--space-4); }
+  .gifts img { aspect-ratio: 4 / 5; }
+  .gifts h3 { font-size: var(--text-title); }
+  .feast-card { padding: var(--space-7) var(--space-5); }
+  .feast h2 { font-size: 13cqi; }
+  .feast-when { font-size: var(--text-lead); }
+  .feast-when span + span::before { content: none; }
+  .feast-when span { display: block; }
+  .feast-photo { margin-block: var(--space-6); aspect-ratio: 4 / 3; }
+  .feast-program li { grid-template-columns: 88px minmax(0, 1fr); }
+  .join ul { grid-template-columns: minmax(0, 1fr); }
+  .moments div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+}

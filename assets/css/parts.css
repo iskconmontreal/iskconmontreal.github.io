@@ -1,0 +1,252 @@
+/* ISKCON Montréal – sections shared by the live pages and the home page proposals: the
+   photographic menu ("Find your way in"), the questions ("Before you step in") and the offering.
+   Each has its include in _includes/. They take their typefaces and colours from whatever
+   tokens the page sets, and expect the page's own stylesheet to draw .arrow.
+   Values come from tokens.css only (see DESIGN.md). */
+
+.kicker { display: block; font-size: var(--text-label); font-weight: var(--weight-medium); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+/* The plus of a question is two hairlines; it turns to a cross when the answer opens. */
+:is(.faq, .doc) summary::after { content: ''; flex: none; width: 14px; height: 14px; color: var(--color-link); background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; transition: rotate var(--duration-fast) var(--ease-out); }
+:is(.faq, .doc) details[open] summary::after { rotate: 45deg; }
+
+/* ── The photographic menu, six ways in. The photograph behind changes with the link under the pointer. ── */
+.explore { position: relative; isolation: isolate; overflow: clip; background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.explore-preview { position: absolute; inset: 0; z-index: -1; }
+.explore-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--duration-slow) var(--ease-out); }
+.explore-preview::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-scrim), var(--color-scrim-soft)), linear-gradient(var(--color-veil), var(--color-veil)); }   /* the veil keeps the small lines readable over a daylight photograph */
+/* Each state is written out: WebKit does not restyle the photographs when :hover stands inside :is() inside :has(). */
+.explore:not(:has(.explore-links a:hover)):not(:has(.explore-links a:focus-visible)) .explore-preview img:first-child,
+.explore:has(.explore-links a:nth-child(1):hover) .explore-preview img:nth-child(1), .explore:has(.explore-links a:nth-child(1):focus-visible) .explore-preview img:nth-child(1),
+.explore:has(.explore-links a:nth-child(2):hover) .explore-preview img:nth-child(2), .explore:has(.explore-links a:nth-child(2):focus-visible) .explore-preview img:nth-child(2),
+.explore:has(.explore-links a:nth-child(3):hover) .explore-preview img:nth-child(3), .explore:has(.explore-links a:nth-child(3):focus-visible) .explore-preview img:nth-child(3),
+.explore:has(.explore-links a:nth-child(4):hover) .explore-preview img:nth-child(4), .explore:has(.explore-links a:nth-child(4):focus-visible) .explore-preview img:nth-child(4),
+.explore:has(.explore-links a:nth-child(5):hover) .explore-preview img:nth-child(5), .explore:has(.explore-links a:nth-child(5):focus-visible) .explore-preview img:nth-child(5),
+.explore:has(.explore-links a:nth-child(6):hover) .explore-preview img:nth-child(6), .explore:has(.explore-links a:nth-child(6):focus-visible) .explore-preview img:nth-child(6) { opacity: var(--shown, .8); }
+.explore-inner { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); column-gap: 9%; align-items: center; padding: var(--space-section) var(--gutter); }
+.explore-heading .kicker { color: var(--color-accent); }
+.explore h2 { margin: var(--space-5) 0; font-size: var(--text-page-title); }
+.explore-heading p { max-width: 27ch; font-size: var(--text-small); }
+.explore-links a { display: flex; align-items: center; gap: var(--space-5); min-height: 80px; padding: var(--space-3) 0; border-bottom: var(--border-on-dark); }
+.explore-links a:first-child { border-top: var(--border-on-dark); }
+.explore-copy { display: flex; flex-direction: column; gap: var(--space-1); }
+.explore-title { font: var(--text-subheading)/var(--leading-tight) var(--font-display); transition: color var(--duration-fast) var(--ease-out); }
+.explore-sub { font-size: var(--text-small); }
+.explore-links .arrow { width: 24px; height: 24px; margin-left: auto; color: var(--color-accent); }
+.explore-links a:is(:hover, :focus-visible) .explore-title { color: var(--color-accent); }
+.explore h2 em { font-style: inherit; }
+/* Centred: the heading above, the links in one column under it. */
+.explore.is-centred .explore-preview::after { background: radial-gradient(ellipse 46% 78% at 50% 50%, var(--color-scrim) 55%, var(--color-scrim-soft)); }   /* night behind the words, the photograph open on both sides */
+.explore.is-centred .explore-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: var(--space-7); text-align: center; }
+.explore.is-centred .explore-heading p { margin-inline: auto; }
+.explore.is-centred .explore-links { width: min(100%, 680px); }
+.explore.is-centred .explore-links a { position: relative; justify-content: center; }
+.explore.is-centred .explore-copy { align-items: center; }
+.explore.is-centred .explore-links .arrow { position: absolute; right: 0; margin: 0; }
+
+/* Quiet: on the deeper dark; no photograph until a link is under the pointer, and then a faint one. Its title with a
+   line stands at the upper left, level with the first link; in the lower left corner a peacock feather in outline
+   (--ornament-feather), over the photograph and under the words. */
+.explore.is-quiet { background: var(--color-bg-deep); }
+.explore.is-quiet .explore-inner { align-items: start; }
+.explore.is-quiet::after { content: ''; position: absolute; left: 0; bottom: 0; z-index: -1; width: clamp(170px, 16.5vw, 240px); aspect-ratio: 473 / 511; background: var(--color-accent); opacity: .5; -webkit-mask: var(--ornament-feather) left bottom / contain no-repeat; mask: var(--ornament-feather) left bottom / contain no-repeat; pointer-events: none; }
+.explore.is-quiet h2 { margin-top: 0; }
+.explore.is-quiet .kicker { display: block; margin-bottom: var(--space-4); }
+.explore.is-quiet .explore-heading p { max-width: 30ch; color: var(--color-accent); font-size: var(--text-lead); }
+.explore.is-quiet:not(:has(.explore-links a:hover)):not(:has(.explore-links a:focus-visible)) .explore-preview img:first-child { opacity: 0; }
+.explore.is-quiet .explore-preview img { --shown: .42; }
+
+/* ── Ways: one list in the form a page chooses (ways.html). The three forms of the photographic menu are above; here
+   the others. In every form the link holds, in this order: the photograph, the kind of way, its name, a line about
+   it, an arrow; a form shows what it uses of them. ── */
+.ways h2 { font-size: var(--text-heading); }
+.ways a { display: block; }
+.ways h3 { transition: color var(--duration-fast) var(--ease-out); }
+.ways-photo { display: block; overflow: hidden; }
+.ways-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ways .kicker { display: block; margin-bottom: var(--space-3); color: var(--color-accent-ink); }
+.ways .fact b { font-weight: var(--weight-regular); }
+.ways .fact b + span::before { content: ''; display: inline-block; width: 3px; height: 3px; margin: 0 var(--space-3); border-radius: var(--radius-round); background: var(--color-text); vertical-align: middle; }   /* a dot between the kind and what is said of it */
+
+/* Tall: photographs side by side, each with its name and a line under it; the one under the pointer widens. */
+.ways.is-tall { padding: 0 var(--gutter) var(--space-8); }
+.ways.is-tall header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3) var(--space-7); margin-bottom: var(--space-6); }
+.ways.is-tall header p { max-width: 46ch; color: var(--color-text-muted); }
+.ways.is-tall ul { display: flex; gap: var(--space-2); }
+.ways.is-tall li { flex: 1 1 0; min-width: 0; transition: flex-grow var(--duration-slow) var(--ease-out); }
+.ways.is-tall li:is(:hover, :focus-within) { flex-grow: 1.9; }
+.ways.is-tall .ways-photo { height: clamp(340px, 36vw, 500px); }
+.ways.is-tall h3 { margin-top: var(--space-4); font-size: var(--text-lead); white-space: nowrap; }
+.ways.is-tall li p { min-height: 2.8em; margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.ways.is-tall a:hover h3 { color: var(--color-accent-ink); }
+.ways:is(.is-tall, .is-rings) :is(.arrow, .fact) { display: none; }
+
+/* Rings: on the dark, round photographs each in a gold ring (drawn as a shadow, a little outside the picture), their
+   names in capitals under them; the heading between two gold lines. */
+.ways.is-rings { padding: var(--space-9) var(--gutter); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.ways.is-rings .kicker { color: var(--color-accent); }
+.ways.is-rings h2 { display: flex; align-items: center; justify-content: center; gap: var(--space-5); }
+.ways.is-rings h2::before, .ways.is-rings h2::after { content: ''; flex: 0 1 120px; height: 1px; background: var(--color-accent); }
+.ways.is-rings header p { max-width: 46ch; margin: var(--space-4) auto 0; font-size: var(--text-small); }
+.ways.is-rings ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-7) var(--space-6); margin-top: var(--space-8); }
+.ways.is-rings .ways-photo { margin: var(--space-2); aspect-ratio: 1; border-radius: var(--radius-round); box-shadow: 0 0 0 var(--space-2) var(--color-bg-dark), 0 0 0 calc(var(--space-2) + 1px) var(--color-accent); }
+.ways.is-rings .ways-photo img { transition: scale var(--duration-slow) var(--ease-out); }
+.ways.is-rings h3 { margin-top: var(--space-5); font-size: var(--text-body); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.ways.is-rings li p { margin-top: var(--space-2); font-size: var(--text-small); line-height: var(--leading-snug); text-wrap: balance; }
+.ways.is-rings a:is(:hover, :focus-visible) img { scale: 1.08; }
+.ways.is-rings a:is(:hover, :focus-visible) h3 { color: var(--color-accent); }
+.ways.is-rings :focus-visible { outline-color: var(--color-text-on-dark); }
+
+/* Rows: each way a dark row, its photograph at the left end, its name in capitals, the line about it behind a gold
+   rule, an arrow. */
+.ways.is-rows { padding: var(--space-section) var(--gutter); }
+.ways.is-rows header { margin-bottom: var(--space-6); }
+.ways.is-rows header p { max-width: 46ch; margin-top: var(--space-3); color: var(--color-text-muted); }
+.ways.is-rows ul { display: grid; gap: var(--space-2); }
+.ways.is-rows a { position: relative; overflow: hidden; display: grid; grid-template-columns: 36% minmax(0, 5fr) minmax(0, 6fr) auto; align-items: center; column-gap: var(--space-7); min-height: 208px; padding-right: var(--space-7); background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.ways.is-rows .ways-photo { position: absolute; inset: 0 auto 0 0; width: 36%; }
+.ways.is-rows h3 { grid-column: 2; font-size: var(--text-subheading); letter-spacing: var(--tracking-title); text-transform: uppercase; }
+.ways.is-rows li p { grid-column: 3; padding-left: var(--space-6); border-left: 1px solid var(--color-accent); font-size: var(--text-small); }
+.ways.is-rows .arrow { grid-column: 4; width: 24px; height: 24px; color: var(--color-accent); }
+.ways.is-rows .fact { display: none; }
+.ways.is-rows a:is(:hover, :focus-visible) h3 { color: var(--color-accent); }
+.ways.is-rows :focus-visible { outline-color: var(--color-text); }
+
+/* Columns: no photographs. The heading at the left; the ways in three columns, each behind a hairline: its kind, its
+   name, a line about it, an arrow at its foot. */
+.ways.is-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-6); padding: var(--space-9) var(--gutter) var(--space-8); }
+.ways.is-columns header p { max-width: 30ch; margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--text-small); }
+.ways.is-columns ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); }
+.ways.is-columns li { border-left: var(--border); }
+.ways.is-columns a { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--space-2); height: 100%; min-height: 128px; padding: var(--space-1) var(--space-5); }
+.ways.is-columns .fact { color: var(--color-text-muted); }
+.ways.is-columns h3 { font-size: var(--text-title); }
+.ways.is-columns li p { color: var(--color-text-muted); font-size: var(--text-small); }
+.ways.is-columns .arrow { grid-row: 4; color: var(--color-accent-ink); }
+.ways.is-columns a:hover h3 { color: var(--color-accent-ink); }
+.ways:is(.is-columns, .is-pairs) .ways-photo { display: none; }
+
+/* Pairs: no photographs. The heading at the left and a few words at the right, over one rule; under it the ways two by
+   two, each with its kind, its name and an arrow. */
+.ways.is-pairs { padding: var(--space-8) var(--gutter) var(--space-section); }
+.ways.is-pairs header { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); align-items: end; padding-bottom: var(--space-6); border-bottom: var(--border); }
+.ways.is-pairs h2 { font-size: var(--text-page-title); }
+.ways.is-pairs header p { max-width: 46ch; color: var(--color-text-muted); }
+.ways.is-pairs ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+.ways.is-pairs li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-5); row-gap: var(--space-2); align-items: center; padding: var(--space-5) 0; border-bottom: var(--border); }
+.ways.is-pairs li:nth-last-child(-n+2):nth-child(odd) a, .ways.is-pairs li:last-child a { border-bottom: 0; }
+.ways.is-pairs .fact { grid-column: 1 / -1; color: var(--color-text-muted); }
+.ways.is-pairs .fact b { color: var(--color-text); }
+.ways.is-pairs h3 { grid-column: 1; font-size: var(--text-subheading); }
+.ways.is-pairs li p { grid-column: 1; color: var(--color-text-muted); font-size: var(--text-small); }
+.ways.is-pairs .arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--color-accent-ink); }
+.ways.is-pairs .fact ~ .arrow { grid-row: 2; }   /* level with the name, under its kind */
+.ways.is-pairs li a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── The Sunday Feast, in the form a page chooses (feast.html) ── */
+.feast-block { container-type: inline-size; color: var(--color-text-on-dark); text-align: center; }
+.feast-block h2 { font: var(--weight-regular) min(var(--text-poster), 9.4cqi)/var(--leading-none) var(--font-display); }
+.feast-block .feast-photo { display: block; }
+.feast-block .feast-when { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-5); margin-top: var(--space-4); color: var(--color-accent); font: var(--text-title)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.feast-block .feast-when span + span::before { content: ''; display: inline-block; width: 5px; height: 5px; margin-right: var(--space-5); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+.feast-block .trio { margin-top: var(--space-7); }
+.feast-block .feast-free { max-width: 46ch; margin: var(--space-7) auto 0; text-wrap: balance; }
+.feast-block .pill { margin-top: var(--space-5); background: var(--color-text-on-dark); color: var(--color-text); }
+.feast-block .pill:hover { background: var(--color-accent); }
+.feast-block :focus-visible { outline-color: var(--color-text-on-dark); }
+/* Poster: the hall from edge to edge, and the dark band rising over its foot with the outline of the temple's doors
+   (--mask-door: a mask over a strip of the band's own colour, as wide as the block and 6% of that high). */
+.feast-block.is-poster .feast-photo img { width: 100%; height: clamp(340px, 46vw, 660px); object-fit: cover; object-position: 50% 58%; }
+.feast-block.is-poster .feast-band { --rise: 6cqw; position: relative; margin-top: calc(-1 * var(--space-7)); padding: var(--space-5) var(--gutter) var(--space-9); background: var(--color-bg-dark); }
+.feast-block.is-poster .feast-band::before { content: ''; position: absolute; inset: calc(1px - var(--rise)) 0 auto; height: var(--rise); background: var(--color-bg-dark); -webkit-mask: var(--mask-door) center / 100% 100% no-repeat; mask: var(--mask-door) center / 100% 100% no-repeat; pointer-events: none; }
+/* Medal: a dark dome; the photograph a round medal in a gold ring, half over the dome's upper edge. The block needs
+   half the medal's height of room over it. */
+.feast-block.is-medal { --medal: clamp(224px, 27vw, 372px); margin-top: calc(var(--medal) / 2); padding: 0 var(--gutter) var(--space-9); border-radius: var(--radius-dome); background: var(--color-bg-dark); }
+.feast-block.is-medal .feast-photo { width: var(--medal); margin: 0 auto; padding: var(--space-2); translate: 0 -50%; border: 1px solid var(--color-accent); border-radius: var(--radius-round); background: var(--color-bg-dark); }
+.feast-block.is-medal .feast-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 46% 60%; border-radius: var(--radius-round); }
+.feast-block.is-medal .feast-band { margin-top: calc(var(--space-6) - var(--medal) / 2); }
+.feast-block.is-medal .pill { margin-top: var(--space-6); }
+
+/* ── The offerings to sponsor: cards on paper, each with its name, its amount, what it does and the way to give; the
+   main one lifted (sponsoring.html) ── */
+.sponsoring { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-7); padding: 0; list-style: none; text-align: center; }
+.sponsoring li a:not(.button) { display: grid; grid-template-rows: auto auto auto 1fr auto; justify-items: center; height: 100%; padding: var(--space-7) var(--space-6) var(--space-6); border: var(--border); background: var(--white); color: var(--color-text); text-decoration: none; transition: box-shadow var(--duration-fast) var(--ease-out); }
+.sponsoring li.is-main a, .sponsoring li a:hover { box-shadow: var(--shadow-lift); }
+.sponsoring b { font: var(--weight-regular) var(--text-title)/var(--leading-snug) var(--font-display); }
+.sponsoring strong { margin-top: var(--space-4); font: var(--weight-regular) var(--text-heading)/var(--leading-tight) var(--font-display); font-variant-numeric: lining-nums; white-space: nowrap; }
+.sponsoring li.is-main strong, .sponsoring li a:hover em { color: var(--color-accent-ink); }
+.sponsoring small { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); }
+.sponsoring li a > span { max-width: 32ch; margin-top: var(--space-5); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); text-wrap: balance; }
+.sponsoring em { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-hit); margin-top: var(--space-5); font-size: var(--text-small); font-style: normal; }
+
+/* ── Before you step in: three questions ─────────────────── */
+.faq .kicker { color: var(--color-link); }
+.faq { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 8%; padding: var(--space-section) var(--gutter); }
+.faq h2 { margin-top: var(--space-5); font-size: var(--text-subheading); }
+.faq details { border-bottom: var(--border); }
+.faq details:first-child { border-top: var(--border); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); min-height: var(--space-8); padding: var(--space-5) 0; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq details p { max-width: var(--measure); padding: 0 var(--space-6) var(--space-5) 0; color: var(--color-text-muted); }
+.faq details a, .faq-more { color: var(--color-link); }
+.faq-more { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-hit); margin-top: var(--space-4); font-size: var(--text-small); }
+.faq-more:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+
+/* ── The offering: what a gift does, above the footer ───── */
+.giving { padding: var(--space-section) var(--gutter); background: var(--color-bg-warm); }
+.giving-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: var(--space-8); margin-top: var(--space-6); }
+.giving h2 { font-size: var(--text-heading); }
+.giving p { max-width: 48ch; margin-block: var(--space-5); color: var(--color-text-muted); }
+.giving a { display: inline-flex; align-items: center; gap: var(--space-5); min-height: var(--size-hit); color: var(--color-accent-ink); font: var(--text-lead)/var(--leading-snug) var(--font-display); }
+.giving a:hover { color: var(--color-text); }
+.giving .arrow { width: 22px; height: 22px; }
+
+@media (max-width: 1050px) {
+  .ways.is-tall ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-2); }
+  .ways.is-tall .ways-photo { height: auto; aspect-ratio: 3 / 4; }
+  .ways.is-tall li p { min-height: 0; }
+  .ways.is-rings ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ways.is-rows a { grid-template-columns: 36% minmax(0, 1fr) auto; row-gap: var(--space-3); align-content: center; column-gap: var(--space-6); padding-right: var(--space-6); }
+  .ways.is-rows li p { grid-column: 2; padding-left: 0; border-left: 0; }
+  .ways.is-rows .arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .ways.is-columns { grid-template-columns: minmax(0, 1fr); }
+  .ways.is-pairs header { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
+  .sponsoring { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
+}
+@media (max-width: 900px) {
+  .explore-inner { grid-template-columns: minmax(0,1fr); }
+  .explore.is-quiet::after { inset: 0 0 auto auto; rotate: 180deg; }   /* the links stand in one column, the last of them in the lower left corner: the feather hangs from the upper right one, beside the title */
+  .explore h2 br { display: none; }
+  .explore h2 em::before { content: ' '; }
+  .explore-heading p { margin-bottom: var(--space-6); }
+  .faq { grid-template-columns: minmax(0,1fr); }
+  .explore.is-centred .explore-heading p { margin-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .explore-links a { gap: var(--space-4); min-height: 76px; }
+  .explore-title { font-size: var(--text-title); }
+}
+@media (max-width: 700px) {
+  .explore.is-quiet::after { width: 140px; }
+  .ways.is-tall ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ways.is-tall h3 { white-space: normal; }
+  .ways.is-rings { padding-block: var(--space-8); }
+  .ways.is-rings h2::before, .ways.is-rings h2::after { display: none; }
+  .ways.is-rings ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-7); }
+  .ways.is-rings h3 { font-size: var(--text-small); }
+  .ways.is-rows a { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding: 0 var(--space-5) var(--space-5); }
+  .ways.is-rows .ways-photo { position: static; grid-column: 1 / -1; width: calc(100% + 2 * var(--space-5)); max-width: none; aspect-ratio: 16 / 9; margin: 0 calc(-1 * var(--space-5)) var(--space-2); }
+  .ways.is-rows h3, .ways.is-rows li p { grid-column: 1; }
+  .ways.is-rows .arrow { grid-column: 2; grid-row: 2 / span 2; }
+  .ways.is-columns ul { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .ways.is-columns li { border-left: 0; border-top: var(--border); }
+  .ways.is-columns a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; min-height: 0; padding: var(--space-4) 0; }
+  .ways.is-columns a > :not(.arrow) { grid-column: 1; }
+  .ways.is-columns .arrow { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .ways.is-pairs ul { grid-template-columns: minmax(0, 1fr); }
+  .ways.is-pairs li:not(:last-child):nth-child(n) a { border-bottom: var(--border); }
+  .ways.is-pairs h3 { font-size: var(--text-title); }
+  .feast-block.is-poster .feast-band { margin-top: calc(-1 * var(--space-5)); padding-bottom: var(--space-8); }
+  .feast-block.is-medal { padding-bottom: var(--space-8); }
+  .feast-block .feast-when { flex-direction: column; align-items: center; font-size: var(--text-lead); }
+  .feast-block .feast-when span + span::before { display: none; }
+}

@@ -1,0 +1,57 @@
+/* The book-box map (bookboxes/index.html). Leaflet draws the ground; this is its frame, its marks and
+   its card, in the site's own values (tokens.css). Literal px are component dimensions. */
+
+.boxes { margin-top: var(--space-6); text-align: left; }
+
+/* ── The mark of a box: on the map and, the same, in the legend ── */
+.box { --box: var(--color-link); --rim: var(--color-bg); flex: none; width: 18px; height: 18px; border: 2px solid var(--rim); border-radius: var(--radius-round); background: var(--box); box-shadow: 0 0 0 1px var(--color-scrim-soft); }
+.box-known { --box: var(--color-accent-ink); }
+.box-fresh { --box: var(--color-bg); --rim: var(--color-accent-ink); }
+.box-kids { --box: var(--color-text-muted); }
+.box-me { --box: var(--color-bg-dark); --rim: var(--color-accent); }
+.box.is-stop { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.box:focus-visible { outline: 1px solid var(--color-link); outline-offset: var(--space-1); }
+.leaflet-marker-icon.box::after { content: ""; position: absolute; inset: -13px; border-radius: var(--radius-round); }   /* a 44px target */
+
+/* ── Which boxes are shown ── */
+.boxes-kinds { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-5); margin-top: var(--space-3); font-size: var(--text-small); line-height: var(--leading-snug); }
+.boxes-kinds label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-hit); cursor: pointer; }
+.boxes-kinds input { width: 16px; height: 16px; margin: 0; accent-color: var(--color-text); }
+.boxes-kinds b { color: var(--color-text-muted); font-weight: var(--weight-regular); }
+.boxes :is(.boxes-route, .box-card) button { min-height: var(--size-hit); padding: 0; border: 0; background: none; color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: var(--space-1); cursor: pointer; }
+.boxes :is(.boxes-route, .box-card) button:hover { color: var(--color-text); }
+.boxes button:disabled { color: var(--color-text-muted); text-decoration: none; cursor: default; }
+
+/* ── The map ── */
+.boxes-frame { position: relative; }
+.boxes-map { height: min(72svh, 720px); border: var(--border); background: var(--color-bg-tint); isolation: isolate; container-type: inline-size; }
+.boxes-map.leaflet-container { font: var(--text-small)/var(--leading-snug) var(--font-text); }
+.boxes .boxes-map :is(.leaflet-bar, .leaflet-popup-close-button, .leaflet-control-attribution) a,
+.boxes .boxes-map a:is(.leaflet-popup-close-button, .leaflet-control-zoom-in, .leaflet-control-zoom-out) { color: var(--color-text); text-decoration: none; }
+.boxes-map .leaflet-control-attribution { font-size: var(--text-label); }
+/* its controls, drawn as the site draws: a hairline, square, a 44px target */
+.boxes-map .leaflet-bar { border: var(--border); border-radius: 0; box-shadow: none; }
+.boxes .boxes-map .leaflet-bar a { display: grid; place-items: center; width: var(--size-hit); height: var(--size-hit); border-radius: 0; border-color: var(--color-rule); font: var(--text-lead)/var(--leading-none) var(--font-text); }
+.boxes-near { position: absolute; inset: var(--space-3) var(--space-3) auto auto; z-index: 1; min-height: var(--size-hit); padding: 0 var(--space-4); border: var(--border); background: var(--color-bg); font-size: var(--text-small); cursor: pointer; }
+.boxes :is(.boxes-near, .leaflet-bar a):hover { background: var(--color-bg-tint); }
+
+/* ── The card of a box ── */
+.boxes-map .leaflet-popup-content-wrapper { border-radius: 0; box-shadow: var(--shadow-lift); color: var(--color-text); }
+.boxes-map .leaflet-popup-content { max-width: calc(100cqi - 96px); margin: var(--space-4) var(--space-5); font-size: var(--text-small); line-height: var(--leading-snug); }   /* never wider than the map */
+.box-card { display: grid; gap: var(--space-1); min-width: 200px; }
+.box-card strong { padding-right: var(--space-4); font: var(--text-lead)/var(--leading-tight) var(--font-display); }
+.box-card span { color: var(--color-text-muted); }
+.boxes-map .box-card p { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); margin: var(--space-2) 0 0; }
+
+/* ── The route, held over the foot of the map ── */
+.boxes-route { position: absolute; inset: auto var(--space-3) var(--space-6); z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin: 0; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5); background: var(--color-bg); box-shadow: var(--shadow-lift); font-size: var(--text-small); }
+.boxes-route[hidden] { display: none; }
+.boxes-route .button { margin-left: auto; }
+.boxes-route button { margin-right: var(--space-3); }
+@media (max-width: 600px) {   /* count and Clear on one line, the way out across the whole bar under them */
+  .boxes-route { gap: 0 var(--space-5); padding: 0 var(--space-2) var(--space-2) var(--space-4); }
+  .boxes-route .button { order: 1; flex: 1 0 100%; }
+  .boxes-route button { margin-left: auto; }
+}
+
+.boxes-credit { max-width: var(--measure); margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }

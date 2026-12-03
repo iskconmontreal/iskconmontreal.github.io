@@ -1,0 +1,239 @@
+/* Home v3 as it stood on 29 November, before its hero was reworked: kept for comparison at
+   /v3.0/. Rebuilt from the saved snapshot (.work/variants/v3-enlarged-photo) by taking
+   the later changes back out; it is not a file that was kept at the time.
+
+   "Darśana": the temple's dark poster. Their Lordships first, on charcoal, with the two round
+   announcements laid over the picture; cream paper rises under them as a dome. Flat fields,
+   crisp photographs, round and domed shapes.
+   Shared pieces in variant.css; values from tokens.css only. */
+
+.v3-0 { --medal: clamp(224px, 27vw, 372px); }
+
+/* ── Top: on the charcoal, as on the poster ─────────────── */
+.top { position: relative; display: grid; justify-items: center; padding: var(--space-5) var(--gutter) 0; background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.top-brand { display: block; width: 64px; }
+.top-lang { position: absolute; top: var(--space-5); right: var(--gutter); display: grid; place-items: center; width: var(--size-hit); height: var(--size-hit); border: var(--border-on-dark); border-radius: var(--radius-round); font: var(--text-label)/var(--leading-none) var(--font-display); letter-spacing: var(--tracking-caps); transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
+.top-lang:hover { border-color: currentColor; color: var(--color-accent); }
+.top-menu { display: flex; justify-content: center; gap: 0 var(--space-6); width: 100%; margin-top: var(--space-3); border-bottom: var(--border-on-dark); font: var(--text-small)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.top-menu a { display: inline-flex; align-items: center; min-height: var(--size-hit); white-space: nowrap; transition: color var(--duration-fast) var(--ease-out); }
+.top-menu a:hover { color: var(--color-accent); }
+
+/* ── Darśana: Their name, the picture, and two discs over its edges ── */
+.darshan { container-type: inline-size; padding: var(--space-5) var(--gutter) calc(var(--dome) + var(--space-8)); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.darshan h1 { font-size: min(var(--text-page-title), 5.9cqi); }
+.darshan h1 span { white-space: nowrap; }
+.darshan-love { margin-top: var(--space-3); color: var(--color-accent); font: var(--text-title)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-title); text-transform: uppercase; text-wrap: balance; }
+.darshan-what { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-5); font-size: var(--text-body); }
+.darshan-what span:last-child { flex-basis: 100%; text-wrap: balance; }   /* today's hours take their own line */
+.darshan-what span + span:not(:last-child)::before, .feast-when span + span::before { content: ''; display: inline-block; width: .28em; height: .28em; margin-right: var(--space-5); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+.darshan-stage { position: relative; width: min(100%, 58cqi, 760px); margin: var(--space-6) auto 0; }
+.darshan-stage img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.darshan-stage .badge { position: absolute; top: 9%; left: calc(100% - 96px); width: 320px; padding: var(--space-6); rotate: 7deg; }
+.darshan-stage .badge strong { font-size: var(--text-lead); }
+/* The way here, on the gold disc with the dark ring. */
+.darshan-where { position: absolute; bottom: calc(-1 * var(--space-7)); right: calc(100% - 84px); display: grid; place-content: center; justify-items: center; gap: var(--space-2); width: 232px; aspect-ratio: 1; padding: var(--space-4); border: 8px solid var(--color-ring); border-radius: var(--radius-round); background: var(--color-accent); color: var(--color-text); rotate: -5deg; transition: background-color var(--duration-fast) var(--ease-out); }
+.darshan-where strong { font: var(--weight-regular) var(--text-lead)/var(--leading-snug) var(--font-display); text-wrap: balance; }
+.darshan-where .arrow { rotate: -45deg; }
+.darshan-where:hover { background: var(--color-text-on-dark); }
+.darshan-where:focus-visible { outline-color: var(--color-text-on-dark); }
+
+/* ── Coming up on the cream that rises under the picture; the temple day on a charcoal plaque ── */
+.agenda { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: start; margin-top: calc(-1 * var(--dome)); padding: calc(var(--dome) + var(--space-7)) var(--gutter) var(--space-section); border-radius: var(--radius-dome); background: var(--color-bg); }
+.agenda h2 { font-size: var(--text-heading); }
+.agenda-upcoming { grid-column: 1 / span 7; padding-right: var(--space-7); }
+.agenda-upcoming h2 { padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-text); }
+.agenda-upcoming .go { margin-top: var(--space-3); color: var(--color-accent-ink); }
+
+.upcoming li { display: grid; grid-template-columns: 196px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-5); padding: var(--space-5) 0; border-bottom: var(--border); }
+.upcoming time { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: var(--space-4); color: var(--color-text-muted); font-size: var(--text-label); line-height: var(--leading-snug); }
+.upcoming time b { grid-row: span 2; align-self: center; color: var(--color-text); font: var(--weight-regular) var(--text-numeral)/var(--leading-none) var(--font-numeral); }
+.upcoming time span { align-self: end; }
+.upcoming time span + span { align-self: start; }
+.upcoming h3 { font-size: var(--text-title); transition: color var(--duration-fast) var(--ease-out); }
+.upcoming p { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.upcoming a:hover h3 { color: var(--color-accent-ink); }
+.upcoming-at { font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.upcoming .is-today time b, .upcoming .is-today time span + span { color: var(--color-now); }
+.upcoming .is-today time span + span { font-weight: var(--weight-bold); }
+
+.plaque { position: relative; grid-column: 8 / span 5; padding: var(--space-8) var(--space-7) var(--space-7); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.plaque::before { content: ''; position: absolute; inset: var(--space-2); border: var(--border-on-dark); pointer-events: none; }
+.plaque h2 { font-size: var(--text-subheading); }
+.plaque .day { margin-top: var(--space-6); border-top: var(--border-on-dark); text-align: left; }
+.day li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); align-items: center; padding: var(--space-3) 0; border-bottom: var(--border-on-dark); }
+.day strong { grid-column: 1; grid-row: 1; font-weight: var(--weight-regular); line-height: var(--leading-snug); }
+.day span { grid-column: 1; grid-row: 2; color: var(--color-accent); font-size: var(--text-label); line-height: var(--leading-snug); }
+.day time { grid-column: 2; grid-row: 1 / span 2; font-size: var(--text-small); white-space: nowrap; }
+.plaque-all { position: relative; display: inline-flex; align-items: center; gap: var(--space-4); min-height: var(--size-control); margin-top: var(--space-6); padding: 0 var(--space-6); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); color: var(--color-accent); transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.plaque-all:hover { background: var(--color-accent); color: var(--color-text); }
+
+/* ── Find your way in: six round photographs on the charcoal ── */
+.doors { padding: var(--space-9) var(--gutter); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.doors h2 { display: flex; align-items: center; justify-content: center; gap: var(--space-5); font-size: var(--text-heading); }
+.doors h2::before, .doors h2::after { content: ''; flex: 0 1 120px; height: 1px; background: var(--color-accent); }
+.doors ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-7) var(--space-6); margin-top: var(--space-8); }
+.doors a { display: block; }
+.doors-ring { display: block; padding: var(--space-2); border: 1px solid var(--color-accent); border-radius: var(--radius-round); }
+.doors-ring span { display: block; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-round); }
+.doors-ring img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--duration-slow) var(--ease-out); }
+.doors h3 { margin-top: var(--space-5); font-size: var(--text-body); letter-spacing: var(--tracking-caps); text-transform: uppercase; transition: color var(--duration-fast) var(--ease-out); }
+.doors p { margin-top: var(--space-2); font-size: var(--text-small); line-height: var(--leading-snug); text-wrap: balance; }
+.doors a:is(:hover, :focus-visible) img { scale: 1.08; }
+.doors a:is(:hover, :focus-visible) h3 { color: var(--color-accent); }
+
+/* ── Śrīla Prabhupāda: his words, his photograph, his name ── */
+.founder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: center; padding: var(--space-section) var(--gutter); }
+.founder-quote { grid-column: 1 / span 4; }
+.founder-quote blockquote::before { content: ''; display: block; width: 48px; height: 1px; margin-bottom: var(--space-5); background: var(--color-accent-ink); }
+.founder-quote p { font: italic var(--weight-regular) var(--text-subheading)/var(--leading-snug) var(--font-devotional); text-wrap: balance; }
+.founder-quote figcaption { margin-top: var(--space-5); color: var(--color-accent-ink); line-height: var(--leading-body); text-wrap: balance; }
+.founder-photo { grid-column: 5 / span 4; padding: 0 var(--space-5); }
+.founder-photo img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-arch); }
+.founder-photo figcaption { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-label); text-align: center; }
+.founder-copy { grid-column: 9 / span 4; container-type: inline-size; }
+.founder-copy h2 { font-size: min(var(--text-heading), 10cqi); white-space: nowrap; }
+.founder-role { margin-top: var(--space-4); color: var(--color-accent-ink); font-size: var(--text-small); line-height: var(--leading-snug); }
+.founder-role + p { margin-top: var(--space-5); color: var(--color-text-muted); }
+.founder-copy ul { margin-top: var(--space-6); border-top: var(--border); }
+.founder-copy li { border-bottom: var(--border); }
+.founder-copy .go { display: flex; justify-content: space-between; min-height: var(--size-control); font-size: var(--text-body); }
+.founder-copy .go:hover { color: var(--color-accent-ink); }
+
+/* ── The gifts of bhakti: four charcoal bands, the photograph a plain rectangle ── */
+.gifts { padding: 0 var(--gutter) calc(var(--space-section) + var(--medal) / 2); }
+.gifts h2 { margin-bottom: var(--space-6); font-size: var(--text-heading); }
+.gifts ul { display: grid; gap: var(--space-2); }
+.gifts a { position: relative; overflow: hidden; display: grid; grid-template-columns: 36% minmax(0, 5fr) minmax(0, 6fr) auto; align-items: center; column-gap: var(--space-7); min-height: 208px; padding-right: var(--space-7); background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.gifts img { position: absolute; inset: 0 auto 0 0; width: 36%; height: 100%; object-fit: cover; }
+.gifts h3 { grid-column: 2; font-size: var(--text-subheading); letter-spacing: var(--tracking-title); text-transform: uppercase; transition: color var(--duration-fast) var(--ease-out); }
+.gifts p { grid-column: 3; padding-left: var(--space-6); border-left: 1px solid var(--color-accent); font-size: var(--text-small); }
+.gifts .arrow { grid-column: 4; width: 24px; height: 24px; color: var(--color-accent); }
+.gifts a:is(:hover, :focus-visible) h3 { color: var(--color-accent); }
+
+/* ── Sunday Feast: the poster's lower half, the hall as a medal on the crest of the dome ── */
+.feast { container-type: inline-size; padding: 0 var(--gutter) var(--space-9); border-radius: var(--radius-dome); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.feast-photo { display: block; width: var(--medal); margin: 0 auto; padding: var(--space-2); translate: 0 -50%; border: 1px solid var(--color-accent); border-radius: var(--radius-round); background: var(--color-bg-dark); }
+.feast-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 46% 60%; border-radius: var(--radius-round); }
+.feast h2 { margin-top: calc(var(--space-6) - var(--medal) / 2); font: var(--weight-regular) min(var(--text-poster), max(8cqi, var(--text-heading)))/var(--leading-none) var(--font-display); }
+.feast-when { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-5); margin-top: var(--space-4); color: var(--color-accent); font: var(--text-title)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-title); text-transform: uppercase; }
+.feast-when span + span::before { content: ''; display: inline-block; width: .28em; height: .28em; margin-right: var(--space-5); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+.feast .trio { margin-top: var(--space-7); }
+.feast-free { max-width: 46ch; margin: var(--space-7) auto 0; text-wrap: balance; }
+.feast .pill { margin-top: var(--space-6); background: var(--color-text-on-dark); color: var(--color-text); }
+.feast .pill:hover { background: var(--color-accent); }
+
+/* ── Take part ──────────────────────────────────────────── */
+.join { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-6); padding: var(--space-9) var(--gutter) var(--space-8); }
+.join h2 { font-size: var(--text-heading); }
+.join ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.join li { border-left: var(--border); }
+.join a { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-2); height: 100%; min-height: 128px; padding: var(--space-1) var(--space-5); }
+.join h3 { font-size: var(--text-title); transition: color var(--duration-fast) var(--ease-out); }
+.join p { color: var(--color-text-muted); font-size: var(--text-small); }
+.join .arrow { color: var(--color-accent-ink); }
+.join a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── Moments: a row from edge to edge ───────────────────── */
+.moments header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-5); padding: var(--space-5) var(--gutter) var(--space-4); }
+.moments h2 { font-size: var(--text-subheading); }
+.moments .go { color: var(--color-accent-ink); }
+.moments-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-1); }
+.moments-row img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* ── Foot ───────────────────────────────────────────────── */
+.foot { margin-top: var(--space-1); padding: var(--space-8) var(--gutter) var(--space-6); background: var(--color-bg-dark); color: var(--color-text-on-dark); font-size: var(--text-small); }
+.foot a:hover { color: var(--color-accent); }
+.foot-row { display: grid; grid-template-columns: 120px minmax(0, 6fr) minmax(0, 7fr) minmax(0, 6fr) auto; align-items: start; }
+.foot address { text-wrap: balance; }
+.foot-row > :is(address, div) { padding: 0 var(--space-5); border-left: var(--border-on-dark); }
+.foot-brand { width: 88px; }
+.foot h2 { margin-bottom: var(--space-3); color: var(--color-accent); font-family: var(--font-text); }
+.foot .hours { display: grid; gap: var(--space-1); }
+.foot .hours dt { color: var(--color-accent); font-size: var(--text-label); }
+.foot .hours dd + dt { margin-top: var(--space-2); }
+.foot-social { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-2); }
+.foot-social a, .foot-pages a, .foot-row div > a { display: inline-flex; align-items: center; min-height: var(--size-hit); }
+.foot-lang { display: inline-grid; place-items: center; min-height: var(--size-hit); padding: 0 var(--space-5); border: var(--border-on-dark); border-radius: var(--radius-pill); }
+.foot-pages { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-7); padding-top: var(--space-4); border-top: var(--border-on-dark); }
+.foot-mantra { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-6); margin-top: var(--space-4); padding-top: var(--space-6); border-top: var(--border-on-dark); color: var(--color-accent); text-align: center; }
+.foot-mantra span { text-wrap: balance; }
+
+/* ── Narrower screens ───────────────────────────────────── */
+@media (max-width: 1340px) {
+  .top-menu { justify-content: flex-start; overflow-x: auto; width: auto; max-width: 100vw; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+}
+@media (max-width: 1140px) {
+  /* The discs come down under the picture, side by side over its lower edge. */
+  .darshan-stage { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: start; column-gap: var(--space-5); width: min(100%, 680px); }
+  .darshan-stage img { grid-column: 1 / -1; }
+  .darshan-stage .badge, .darshan-where { position: relative; inset: auto; }
+  .darshan-stage .badge { order: 1; margin-top: calc(-1 * var(--space-8)); }
+  .darshan-where { margin-top: calc(-1 * var(--space-6)); }
+}
+@media (max-width: 1050px) {
+  .agenda { row-gap: var(--space-8); }
+  .agenda-upcoming, .plaque { grid-column: 1 / -1; }
+  .agenda-upcoming { padding-right: 0; }
+  .doors ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .founder { row-gap: var(--space-7); }
+  .founder-quote { grid-column: 1 / span 6; }
+  .founder-photo { grid-column: 7 / span 6; grid-row: 1 / span 2; padding: 0; }
+  .founder-copy { grid-column: 1 / span 6; align-self: start; }
+  .gifts a { grid-template-columns: 36% minmax(0, 1fr) auto; row-gap: var(--space-3); align-content: center; column-gap: var(--space-6); padding-right: var(--space-6); }
+  .gifts p { grid-column: 2; padding-left: 0; border-left: 0; }
+  .gifts .arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .join { grid-template-columns: minmax(0, 1fr); }
+  .foot-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-6); }
+  .foot-row > :is(address, div) { padding: 0; border-left: 0; }
+  .foot-lang { justify-self: start; }
+}
+@media (max-width: 700px) {
+  .darshan { padding-top: var(--space-6); }
+  .darshan h1 { font-size: 8.7cqi; }
+  .darshan h1 span { display: block; }
+  .darshan-love { font-size: var(--text-lead); }
+  .darshan-what { flex-direction: column; align-items: center; }
+  .darshan-what span + span:not(:last-child)::before { display: none; }
+  .darshan-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; margin-top: var(--space-6); }
+  .darshan-stage img { aspect-ratio: 5 / 4; object-position: 46% 50%; }
+  .darshan-what { font-size: var(--text-small); }
+  /* One disc over the picture's edge, as on the poster; the way here becomes a plain line under it. */
+  .darshan-stage .badge { order: 1; justify-self: end; width: 236px; padding: var(--space-5); margin-top: calc(-1 * var(--space-8)); background: var(--sage-deep); font-size: var(--text-body); }
+  .darshan-stage .badge strong { font-size: var(--text-small); }
+  .darshan-stage .badge .emblem { width: 32px; }
+  .darshan-where { order: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); width: auto; aspect-ratio: auto; min-height: var(--size-hit); margin-top: var(--space-4); padding: 0; border: 0; border-radius: 0; background: none; color: var(--color-accent); white-space: nowrap; rotate: none; }
+  .darshan-where { flex-wrap: nowrap; }
+  .darshan-where strong { font-size: var(--text-body); }
+  .darshan-where .fact { letter-spacing: var(--tracking-caps); }
+  .darshan-where:hover { background: none; color: var(--color-text-on-dark); }
+  .upcoming li { grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
+  .upcoming time { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .upcoming time b { grid-row: auto; }
+  .upcoming time span + span { display: none; }
+  .upcoming .is-today time span + span { display: block; }
+  .upcoming .is-today time span:first-of-type { display: none; }
+  .upcoming h3 { font-size: var(--text-lead); }
+  .upcoming-at { grid-column: 2; }
+  .plaque { padding: var(--space-7) var(--space-5) var(--space-6); }
+  .doors { padding-block: var(--space-8); }
+  .doors h2::before, .doors h2::after { display: none; }
+  .doors ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); margin-top: var(--space-7); }
+  .doors h3 { font-size: var(--text-small); }
+  .founder { display: block; }
+  .founder-photo { max-width: 320px; margin: var(--space-7) auto; }
+  .gifts a { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding: 0 var(--space-5) var(--space-5); }
+  .gifts img { position: static; grid-column: 1 / -1; width: calc(100% + 2 * var(--space-5)); max-width: none; height: auto; aspect-ratio: 16 / 9; margin: 0 calc(-1 * var(--space-5)) var(--space-2); }
+  .gifts h3, .gifts p { grid-column: 1; }
+  .gifts .arrow { grid-column: 2; grid-row: 2 / span 2; }
+  .feast { padding-bottom: var(--space-8); }
+  .feast-when { flex-direction: column; align-items: center; font-size: var(--text-lead); }
+  .feast-when span + span::before { display: none; }
+  .feast .trio { flex-wrap: nowrap; gap: var(--space-4); }
+  .feast .trio li { font-size: var(--text-label); }
+  .join ul { grid-template-columns: minmax(0, 1fr); }
+  .join li { border-left: 0; border-top: var(--border); }
+  .join a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; min-height: 0; padding: var(--space-4) 0; }
+  .join .arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .moments-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot-row { grid-template-columns: minmax(0, 1fr); }
+}

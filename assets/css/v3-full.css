@@ -1,0 +1,342 @@
+/* Home v3 as it stood on 30 November, the altar across the whole first screen: kept at /v3-full/ when v3 moved
+   Their Lordships into drawn arches. A copy of v3.css of that day; only the page class differs.
+
+   "Darśana": the visitor lands before the altar. Its three shrines form one long picture
+   that slides under the screen, each at its own pace; the blur and the dark at the ends stay with
+   the screen, and one name, low in the middle, changes. Under Their feet the picture dissolves into
+   the page, where the events and the daily schedule begin on the first screen.
+   Shared pieces in variant.css; values from tokens.css only. */
+
+.v3-full {
+  --medal: clamp(224px, 27vw, 372px);
+  --head: 112px;                             /* the height of the top, which lies over the picture; Their crowns begin under it */
+  --h: max(640px, 100svh);                   /* the hero: the whole first screen */
+  /* What the events and the schedule take of that screen, at its foot: their two titles and the line under each, no more.
+     The plaque's top padding, the titles' row, the row under it and its gap; then the rule, 12px above the screen's lower edge. */
+  --shelf: calc(var(--space-5) + var(--text-heading) * 1.15 + 28px + var(--space-2) + var(--space-3));
+  --stand: calc(var(--h) - var(--shelf) - 46px);   /* the lowest Their feet may stand: 46px above the shelf, where the schedule's plaque begins */
+  /* The middle photograph, whole from its upper edge down: a frame 1.192 wide for 1 high, Their crowns 20% and Their feet
+     77% down it. Its upper edge is the screen's and Their feet stand on that line, so 1.192 / .77 = 1.548 of it wide;
+     under a top taller than the frame's first fifth, Their crowns begin under the top instead, 1.192 / .57 = 2.091.
+     Never so wide that the screen would crop Them at the sides. */
+  --w: min(150vw, var(--stand) * 1.548, (var(--stand) - var(--head)) * 2.091);
+  --feet: max(var(--w) * .646, var(--head) + var(--w) * .478);   /* where Their feet stand, from the top: by the same two rules */
+  background: var(--color-bg-warm);          /* the page is the site's warm paper */
+}
+
+/* ── Top: one row over the picture. The logo in the middle, the menu close on both sides of it at one even step,
+   on the baseline of the name in the mark; the language and the Sunday Feast at the far end. ── */
+.top { position: absolute; inset: 0 0 auto; z-index: 3; padding: var(--space-4) 3vw 0; color: var(--color-text-on-dark); }
+.top-row { --gap: clamp(var(--space-5), 2.6vw, var(--space-7)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; column-gap: var(--gap); font: var(--text-small)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.top-row:lang(fr) { --gap: clamp(var(--space-4), 1.7vw, var(--space-6)); }   /* French names are a third longer */
+.top-row > .menu { grid-column: 1; justify-content: flex-end; }
+.top-end { grid-column: 3; display: flex; align-items: center; gap: var(--space-2); }
+.top-end .menu { margin-right: auto; }
+/* The temple's own logo, its lotus in gold: the flower fills the upper 65.9% of the mark, the name stands under it. */
+.top-brand { --mark: 84px; position: relative; grid-column: 2; display: block; width: var(--mark); }
+.top-brand .logo { background: linear-gradient(var(--color-accent) 65.9%, var(--color-text-on-dark) 65.9%); }
+/* A pool of night behind it, so the small letters read over the flowers at the top of the altar. */
+.top-brand::before { content: ''; position: absolute; inset: -24px -64px; z-index: -1; background: radial-gradient(closest-side, var(--color-scrim) 30%, transparent); }
+.top-line { display: none; }   /* the whole menu in one line: only where the two halves do not fit */
+/* Beside the mark, the words share its baseline: that of "ISKCON", whose letters stand 81.05% down the drawing,
+   so 19.16% of its width above its foot. The row aligns baselines; the mark is given that one. */
+@media (min-width: 1241px) {
+  .top-row { align-items: baseline; }
+  .top-brand .logo { display: inline-block; width: 100%; vertical-align: calc(var(--mark) * -.1916); }
+}
+.menu { display: flex; gap: 0 var(--gap); }
+.menu > li { position: relative; }
+.menu a { display: flex; align-items: center; min-height: var(--size-hit); white-space: nowrap; transition: color var(--duration-fast) var(--ease-out); }
+.menu a:hover, .menu > li:focus-within > a { color: var(--color-accent); }
+/* The pages under a name: they open under it for the pointer and for the keyboard. */
+.menu ul { position: absolute; top: 100%; left: calc(-1 * var(--space-5)); z-index: 1; min-width: 232px; padding: var(--space-3) 0; border: var(--border-on-dark); background: var(--color-bg-dark); font: var(--text-small)/var(--leading-snug) var(--font-text); letter-spacing: normal; text-transform: none; visibility: hidden; opacity: 0; translate: 0 calc(-1 * var(--space-1)); transition: opacity var(--duration-fast) var(--ease-out), translate var(--duration-fast) var(--ease-out), visibility var(--duration-fast); }
+.menu > li:is(:hover, :focus-within) > ul { visibility: visible; opacity: 1; translate: 0; }
+.menu ul a { padding: 0 var(--space-5); }
+.top-lang { display: grid; place-items: center; width: var(--size-hit); height: var(--size-hit); transition: color var(--duration-fast) var(--ease-out); }
+.top-lang:hover { color: var(--color-accent); }
+.top-feast { display: inline-flex; align-items: center; min-height: var(--size-hit); padding: 0 clamp(var(--space-4), 1.5vw, var(--space-5)); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-scrim-soft); white-space: nowrap; transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.top-feast:hover { background: var(--color-accent); color: var(--color-text); }
+.top-feast span { display: none; }   /* its hour, where the row has room for it */
+@media (min-width: 1400px) {
+  .top-row:not(:lang(fr)) .top-feast span { display: inline; }
+  .top-feast span::before { content: ''; display: inline-block; width: 3px; height: 3px; margin: 0 var(--space-3); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+}
+@media (min-width: 1560px) { .top-feast span { display: inline; } }   /* the French row is longer */
+.top :focus-visible { outline-color: var(--color-text-on-dark); }
+
+/* ── Darśana: before the altar ──────────────────────────── */
+.darshan {
+  --t: 0;     /* which shrine is in the middle: -1 left, 0 middle, 1 right, and everything between; set by the script */
+  --y: 0px;   /* how far the page has scrolled; set by the script. The layers sink by different shares of it. */
+  position: relative; isolation: isolate; height: var(--h); overflow: clip; background: var(--color-bg-dark); color: var(--color-text-on-dark);
+  --mist-top: calc(var(--feet) - 78px);   /* where the page begins to rise over the picture: its soft edge lies 160px lower in the middle, 82px under Their feet */
+}
+/* Far behind: the three photographs as one dark band, out of focus. It travels less than the shrines do, which gives the altar its depth.
+   Nothing here is blurred by the browser: the band and the soft copies at the ends are made out of focus beforehand (npm run photos),
+   so sliding and scrolling only move pictures that are already drawn. */
+.darshan-backdrop { position: absolute; top: 0; left: 50%; z-index: 0; width: 180vw; max-width: none; height: 100%; translate: calc(-50% - var(--t) * 40vw) calc(var(--y) * .34); scale: 1 1.12; will-change: translate; }
+/* The three shrines at one size, standing on one line: Their feet, as on the altar. Each stands half a screen and less
+   than a fifth of its own width from the middle of the next, so part of the neighbouring shrine shows at the end of the
+   screen; on a wide screen nearer, as far as their feathered edges still overlap (.435 of the two widths), so no gap
+   opens between them. Their edges are feathered, so one melts into the next and they read as one picture. */
+.darshan-shrines, .darshan-ends { position: absolute; inset: 0; z-index: 1; overflow: clip; }
+.altar.is-main { z-index: 1; }   /* where two shrines meet, the middle one lies over its neighbour */
+.altar { position: absolute; top: calc(var(--feet) - var(--foot) * var(--w) * var(--scale) / var(--ratio)); left: 50%; width: calc(var(--w) * var(--scale)); max-width: none; translate: calc(-50% + (var(--i) - var(--t)) * min(50vw + .18 * var(--scale) * var(--w), .435 * (1 + var(--scale)) * var(--w))) calc(var(--y) * .2); will-change: translate; }
+/* What stays with the screen: night under the menu, and the two ends dark, as the eye rests on the middle. */
+.darshan::before { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to right, var(--color-scrim-soft), transparent 19%, transparent 81%, var(--color-scrim-soft)), linear-gradient(var(--color-scrim) 34%, var(--color-scrim-soft) 68%, transparent) top / 100% 224px no-repeat; pointer-events: none; }
+/* The two ends are out of focus too: soft copies of the shrines, moving with them, show through a window that is open only
+   at the ends of the screen. */
+.darshan-ends { -webkit-mask: var(--mask-blur-ends); mask: var(--mask-blur-ends); pointer-events: none; }
+/* Under Their feet the picture dissolves into the page: the page's own paper rises over it, along a level line that bends up
+   a little toward the two ends of the screen only (--mask-squircle-rise, 280px deep), and is whole below that. */
+.darshan::after { content: ''; position: absolute; inset: var(--mist-top) 0 0; z-index: 2; background: var(--color-bg-warm); -webkit-mask: var(--mask-squircle-rise) top / 100% 280px no-repeat, linear-gradient(black, black) 0 279px / 100% 100% no-repeat; mask: var(--mask-squircle-rise) top / 100% 280px no-repeat, linear-gradient(black, black) 0 279px / 100% 100% no-repeat; pointer-events: none; }
+/* What a finger or a trackpad slides: three stops over the whole picture. */
+.darshan-track { position: absolute; inset: 0; z-index: 2; display: flex; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.darshan-track::-webkit-scrollbar { display: none; }
+.darshan-track i { flex: none; width: 100%; scroll-snap-align: center; }
+.darshan-track i:nth-child(2) { scroll-initial-target: nearest; }
+/* The name: low in the middle, between Their hands and Their feet, as the plate stands at the foot of the altar. One for each shrine, in one place. */
+.darshan-names { position: absolute; top: calc(var(--feet) - 38px); left: 50%; z-index: 3; translate: -50% calc(-100% + var(--y) * .08); will-change: translate; container-type: inline-size; display: grid; width: calc(var(--w) * .62); text-align: center; text-shadow: 0 0 18px var(--color-bg-dark), 0 1px 3px var(--color-bg-dark); pointer-events: none; }
+/* A soft shade under the words, so they read over the pattern of Their dresses. */
+.darshan-names::before { content: ''; position: absolute; inset: -30% -6%; z-index: -1; background: radial-gradient(closest-side, var(--color-scrim-soft) 20%, transparent); }
+.darshan-name { grid-area: 1 / 1; align-self: end; opacity: 0; visibility: hidden; transition: opacity var(--duration-slow) var(--ease-out), visibility var(--duration-slow); }
+.darshan-name.is-current { opacity: 1; visibility: visible; }
+.darshan h1, .altar-name { font-family: var(--font-display); font-weight: var(--weight-regular); line-height: var(--leading-tight); letter-spacing: normal; text-transform: none; white-space: nowrap; }
+.darshan h1 { font-size: min(var(--text-page-title), 7cqi); }
+.altar-name { font-size: min(var(--text-subheading), 4.6cqi); }
+.darshan-gloss { margin-top: var(--space-1); font: italic min(var(--text-lead), 3cqi)/var(--leading-snug) var(--font-devotional); }
+/* The way to the other shrines: a gold arrow at each end, level with the middle of Their forms; ivory under the pointer. */
+.darshan-slide { position: absolute; top: calc(var(--feet) - var(--w) * .239); left: 2vw; z-index: 4; translate: 0 -50%; display: grid; place-items: center; width: var(--size-control); height: var(--size-control); padding: 0; border: 0; background: none; color: var(--color-accent); filter: drop-shadow(0 0 6px var(--color-bg-dark)) drop-shadow(0 1px 2px var(--color-bg-dark)); cursor: pointer; transition: color var(--duration-fast) var(--ease-out); }
+.darshan-slide .arrow { width: 32px; height: 32px; }
+.darshan-slide[value="1"] { right: 2vw; left: auto; }
+.darshan-slide[value="-1"] .arrow { rotate: 180deg; }
+.darshan-slide:hover { color: var(--color-text-on-dark); }
+.darshan-slide:focus-visible { outline-color: var(--color-text-on-dark); }
+@media (prefers-reduced-motion: no-preference) { .darshan-track { scroll-behavior: smooth; } }
+/* Without scripts the picture stands still on Rādhā-Manohara, the other two shrines showing at its ends. */
+@media (scripting: none) { .darshan-track, .darshan-slide { display: none; } }
+
+/* ── Events on the paper, the daily schedule on a night plaque. ── */
+.agenda { position: relative; z-index: 1; padding: var(--space-5) var(--gutter) calc(var(--space-section) + var(--medal) / 2); }
+.agenda h2 { font-size: var(--text-heading); }
+/* The picture still shows faintly behind the events' title: a halo of the page's own paper keeps the word clear of it. */
+.agenda-upcoming h2 { text-shadow: 0 0 3px var(--color-bg-warm), 0 0 8px var(--color-bg-warm), 0 0 8px var(--color-bg-warm), 0 0 18px var(--color-bg-warm), 0 0 18px var(--color-bg-warm), 0 0 32px var(--color-bg-warm); }
+.agenda-all, .agenda-watch { color: var(--color-accent-ink); white-space: nowrap; }
+:is(.agenda-all, .agenda-watch):hover { color: var(--color-text); }
+.agenda-watch { margin-top: var(--space-3); white-space: normal; }
+.upcoming { border-top: 1px solid var(--color-text); }
+
+/* A row: the date in a column of its own, a small picture, then what it is and when. */
+.upcoming li { display: grid; grid-template-columns: 116px 128px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--space-5); align-items: center; padding: var(--space-4) 0; border-bottom: var(--border); }
+.upcoming time { grid-row: 1 / span 2; align-self: stretch; display: grid; align-content: center; justify-items: center; gap: var(--space-1); border-right: var(--border); color: var(--color-text-muted); font-size: var(--text-label); line-height: var(--leading-snug); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.upcoming time b { color: var(--color-text); font: var(--weight-regular) var(--text-numeral)/var(--leading-none) var(--font-numeral); letter-spacing: normal; }
+.upcoming time span:first-of-type { order: -1; }   /* the month above the day, the weekday under it */
+.upcoming-thumb { position: relative; grid-row: 1 / span 2; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-bg-dark); color: var(--color-accent); }
+.upcoming-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--color-bg); }   /* a logo with clear edges stands on paper */
+/* A day with no picture of its own shows the moon of that night. */
+.upcoming-thumb .moon svg { display: block; width: 44px; height: 44px; }
+.upcoming-thumb .moon div { display: none; }
+.upcoming-thumb .moon-shadow { fill: var(--color-bg-deep); stroke: var(--color-rule-on-dark); stroke-width: 1; }
+.upcoming a { grid-column: 3; align-self: end; }
+.upcoming li:not(:has(.upcoming-at)) a { grid-row: 1 / span 2; align-self: center; }
+.upcoming h3 { font-size: var(--text-title); transition: color var(--duration-fast) var(--ease-out); }
+.upcoming p { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-snug); }
+.upcoming a:hover h3 { color: var(--color-accent-ink); }
+.upcoming-at { grid-column: 3; align-self: start; display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); color: var(--color-text-muted); font-size: var(--text-small); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.upcoming-at::before, .upcoming li[data-kind="event"] p::before { content: ''; flex: none; width: 18px; height: 18px; background: var(--color-accent-ink); -webkit-mask: var(--icon-clock) center / contain no-repeat; mask: var(--icon-clock) center / contain no-repeat; }
+.upcoming li[data-kind="event"] p { display: flex; align-items: center; gap: var(--space-2); }   /* an announced event's line is its place */
+.upcoming li[data-kind="event"] p::before { -webkit-mask-image: var(--icon-pin); mask-image: var(--icon-pin); }
+.upcoming .is-today time b, .upcoming .is-today time span + span { color: var(--color-now); }
+
+.plaque { margin-top: var(--space-8); padding: var(--space-7) var(--space-5) var(--space-6); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.plaque h2 { font-size: var(--text-subheading); text-wrap: balance; }
+.plaque-open { margin-top: var(--space-3); color: var(--color-accent); font-size: var(--text-small); text-wrap: balance; }
+.plaque-open time { color: var(--color-text-on-dark); }
+.plaque-open time span { white-space: nowrap; }
+.day { margin-top: var(--space-4); border-top: var(--border-on-dark); text-align: left; }
+.plaque-more { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-5); margin-top: var(--space-3); }
+.plaque-more a { color: var(--color-accent); }
+.plaque-more a:hover { color: var(--color-text-on-dark); }
+.day li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); align-items: center; padding: var(--space-3) 0; border-bottom: var(--border-on-dark); }
+.day strong { grid-column: 1; grid-row: 1; font-weight: var(--weight-regular); line-height: var(--leading-snug); }
+.day span { grid-column: 1; grid-row: 2; color: var(--color-accent); font-size: var(--text-label); line-height: var(--leading-snug); }
+.day time { grid-column: 2; grid-row: 1 / span 2; font-size: var(--text-small); white-space: nowrap; }
+/* Set by the script: the ārati going on now, and the next one. */
+.day strong[data-tag]::after { content: attr(data-tag); display: inline-block; margin-left: var(--space-3); padding: 0 var(--space-2); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); color: var(--color-accent); font: var(--text-label)/var(--leading-body) var(--font-text); letter-spacing: var(--tracking-caps); text-transform: uppercase; vertical-align: middle; }
+.day li.is-now strong { color: var(--color-accent); }
+.day li.is-now strong::after { background: var(--color-accent); color: var(--color-bg-dark); }
+
+/* Side by side, the two share their first rows: the titles stand on one baseline and the lists begin under one rule.
+   Below the rule each is as long as its own content. */
+@media (min-width: 1051px) {
+  .agenda { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto calc(28px + var(--space-2)) auto auto; column-gap: var(--space-5); margin-top: calc(var(--space-5) - var(--shelf)); padding-top: 0; }   /* rows 1 and 2 are what --shelf counts */
+  .agenda-upcoming, .plaque { display: contents; }
+  /* The plaque's night ground: behind its title and the line under it, then carried on by the list's own box. */
+  .agenda::before { content: ''; grid-column: 8 / span 5; grid-row: 1 / span 2; margin-top: calc(-1 * var(--space-5)); background: var(--color-bg-dark); }
+  .agenda-upcoming > * { grid-column: 1 / span 7; margin-right: var(--space-7); }
+  .plaque > * { grid-column: 8 / span 5; }
+  .plaque > :not(.plaque-body) { margin-inline: var(--space-7); }
+  .agenda h2 { grid-row: 1; align-self: baseline; white-space: nowrap; }   /* one line each, or the rule would leave the screen */
+  .agenda-all, .plaque-open { grid-row: 2; align-self: start; display: flex; align-items: center; height: 28px; min-height: 0; margin: 0; white-space: nowrap; }
+  .plaque-open { justify-content: center; gap: var(--space-2); }
+  .agenda-all, .agenda-watch { justify-self: start; }
+  .upcoming, .plaque-body { grid-row: 3; align-self: start; }
+  .plaque-body { padding: 0 var(--space-7) var(--space-5); background: var(--color-bg-dark); }
+  .day { margin-top: 0; }
+  .agenda-watch { grid-row: 4; }
+}
+
+/* ── Śrīla Prabhupāda: his words, his photograph, his name ── */
+.founder { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: center; padding: var(--space-section) var(--gutter); }
+.founder-quote { grid-column: 1 / span 4; }
+.founder-quote blockquote::before { content: ''; display: block; width: 48px; height: 1px; margin-bottom: var(--space-5); background: var(--color-accent-ink); }
+.founder-quote p { font: italic var(--weight-regular) var(--text-subheading)/var(--leading-snug) var(--font-devotional); text-wrap: balance; }
+.founder-quote figcaption { margin-top: var(--space-5); color: var(--color-accent-ink); line-height: var(--leading-body); text-wrap: balance; }
+.founder-photo { grid-column: 5 / span 4; padding: 0 var(--space-5); }
+.founder-photo img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-arch); }
+.founder-photo figcaption { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-label); text-align: center; }
+.founder-copy { grid-column: 9 / span 4; container-type: inline-size; }
+.founder-copy h2 { font-size: min(var(--text-heading), 10cqi); white-space: nowrap; }
+.founder-role { margin-top: var(--space-4); color: var(--color-accent-ink); font-size: var(--text-small); line-height: var(--leading-snug); }
+.founder-role + p { margin-top: var(--space-5); color: var(--color-text-muted); }
+.founder-copy ul { margin-top: var(--space-6); border-top: var(--border); }
+.founder-copy li { border-bottom: var(--border); }
+.founder-copy .go { display: flex; justify-content: space-between; min-height: var(--size-control); font-size: var(--text-body); }
+.founder-copy .go:hover { color: var(--color-accent-ink); }
+
+/* ── The gifts of bhakti: four charcoal bands, the photograph a plain rectangle ── */
+.gifts { padding: var(--space-section) var(--gutter) 0; }
+.gifts h2 { margin-bottom: var(--space-6); font-size: var(--text-heading); }
+.gifts ul { display: grid; gap: var(--space-2); }
+.gifts a { position: relative; overflow: hidden; display: grid; grid-template-columns: 36% minmax(0, 5fr) minmax(0, 6fr) auto; align-items: center; column-gap: var(--space-7); min-height: 208px; padding-right: var(--space-7); background: var(--color-bg-dark); color: var(--color-text-on-dark); }
+.gifts img { position: absolute; inset: 0 auto 0 0; width: 36%; height: 100%; object-fit: cover; }
+.gifts h3 { grid-column: 2; font-size: var(--text-subheading); letter-spacing: var(--tracking-title); text-transform: uppercase; transition: color var(--duration-fast) var(--ease-out); }
+.gifts p { grid-column: 3; padding-left: var(--space-6); border-left: 1px solid var(--color-accent); font-size: var(--text-small); }
+.gifts .arrow { grid-column: 4; width: 24px; height: 24px; color: var(--color-accent); }
+.gifts a:is(:hover, :focus-visible) h3 { color: var(--color-accent); }
+
+/* ── Sunday Feast: the poster's lower half, the hall as a medal on the crest of the dome ── */
+.feast { container-type: inline-size; padding: 0 var(--gutter) var(--space-9); border-radius: var(--radius-dome); background: var(--color-bg-dark); color: var(--color-text-on-dark); text-align: center; }
+.feast-photo { display: block; width: var(--medal); margin: 0 auto; padding: var(--space-2); translate: 0 -50%; border: 1px solid var(--color-accent); border-radius: var(--radius-round); background: var(--color-bg-dark); }
+.feast-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 46% 60%; border-radius: var(--radius-round); }
+.feast h2 { margin-top: calc(var(--space-6) - var(--medal) / 2); font: var(--weight-regular) min(var(--text-poster), max(8cqi, var(--text-heading)))/var(--leading-none) var(--font-display); }
+.feast-when { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-5); margin-top: var(--space-4); color: var(--color-accent); font: var(--text-title)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-title); text-transform: uppercase; }
+.feast-when span + span::before { content: ''; display: inline-block; width: .28em; height: .28em; margin-right: var(--space-5); border-radius: var(--radius-round); background: currentColor; vertical-align: middle; }
+.feast .trio { margin-top: var(--space-7); }
+.feast-free { max-width: 46ch; margin: var(--space-7) auto 0; text-wrap: balance; }
+.feast .pill { margin-top: var(--space-6); background: var(--color-text-on-dark); color: var(--color-text); }
+.feast .pill:hover { background: var(--color-accent); }
+
+/* ── Take part ──────────────────────────────────────────── */
+.join { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-6); padding: var(--space-9) var(--gutter) var(--space-8); }
+.join h2 { font-size: var(--text-heading); }
+.join ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.join li { border-left: var(--border); }
+.join a { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-2); height: 100%; min-height: 128px; padding: var(--space-1) var(--space-5); }
+.join h3 { font-size: var(--text-title); transition: color var(--duration-fast) var(--ease-out); }
+.join p { color: var(--color-text-muted); font-size: var(--text-small); }
+.join .arrow { color: var(--color-accent-ink); }
+.join a:hover h3 { color: var(--color-accent-ink); }
+
+/* ── Moments: a row from edge to edge ───────────────────── */
+.moments header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-5); padding: var(--space-5) var(--gutter) var(--space-4); }
+.moments h2 { font-size: var(--text-subheading); }
+.moments .go { color: var(--color-accent-ink); }
+.moments-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-1); }
+.moments-row img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* ── Foot ───────────────────────────────────────────────── */
+.foot { margin-top: var(--space-1); padding: var(--space-8) var(--gutter) var(--space-6); background: var(--color-bg-deep); color: var(--color-text-on-dark); font-size: var(--text-small); }
+.foot a:hover { color: var(--color-accent); }
+.foot-row { display: grid; grid-template-columns: 120px minmax(0, 6fr) minmax(0, 7fr) minmax(0, 6fr) auto; align-items: start; }
+.foot address { text-wrap: balance; }
+.foot-row > :is(address, div) { padding: 0 var(--space-5); border-left: var(--border-on-dark); }
+.foot-brand { width: 88px; }
+.foot h2 { margin-bottom: var(--space-3); color: var(--color-accent); font-family: var(--font-text); }
+.foot .hours { display: grid; gap: var(--space-1); }
+.foot .hours dt { color: var(--color-accent); font-size: var(--text-label); }
+.foot .hours dd + dt { margin-top: var(--space-2); }
+.foot-social { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-2); }
+.foot-social a, .foot-pages a, .foot-row div > a { display: inline-flex; align-items: center; min-height: var(--size-hit); }
+.foot-lang { display: inline-grid; place-items: center; min-height: var(--size-hit); padding: 0 var(--space-5); border: var(--border-on-dark); border-radius: var(--radius-pill); }
+.foot-pages { position: relative; display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin-top: var(--space-7); padding-top: var(--space-5); }
+.foot-pages::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-accent); -webkit-mask: var(--ornament-wave) repeat-x left center / 4.2px 3px; mask: var(--ornament-wave) repeat-x left center / 4.2px 3px; }   /* the gold wave of the live site's footer */
+.foot-mantra { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-6); margin-top: var(--space-4); padding-top: var(--space-6); border-top: var(--border-on-dark); color: var(--color-accent); text-align: center; }
+.foot-mantra span { text-wrap: balance; }
+
+/* ── Narrower screens ───────────────────────────────────── */
+@media (max-width: 1240px) {
+  /* The two halves no longer fit beside the logo: the seven names stand in one line under it. */
+  .v3-full { --head: 160px; }
+  .top-row > .menu, .top-end .menu { display: none; }
+  .top-end { justify-content: flex-end; align-self: start; margin-top: var(--space-2); }
+  .top-line { display: flex; grid-column: 1 / -1; overflow-x: auto; scrollbar-width: none; }
+  .top-line::-webkit-scrollbar { display: none; }
+  .top-line .menu { margin-inline: auto; }   /* centred while it fits; from its start once it has to scroll */
+  .top-line .menu ul { display: none; }      /* nothing to hover with here: each name leads to its first page */
+}
+@media (max-width: 1050px) {
+  /* The top returns to its own night band; each shrine is a screen wide, its nameplate beneath it. */
+  .top { position: relative; padding-bottom: var(--space-2); background: var(--color-bg-dark); }
+  .v3-full { --top: 153px; }   /* the height of that band: with what follows, one screen */
+  .darshan { --photo: min(62svh, 128vw); height: auto; min-height: calc(100svh - var(--top)); padding: var(--photo) 0 var(--space-10); }
+  .darshan::before, .darshan-backdrop, .darshan-ends { display: none; }
+  .darshan::after { inset: auto 0 0; height: 112px; background: linear-gradient(to bottom, transparent, var(--color-bg-warm)); -webkit-mask: none; mask: none; }   /* only the block's last stretch dissolves */
+  /* Each shrine fills the width; the next one waits beside it. */
+  .altar { top: 0; left: 0; width: 100%; height: var(--photo); object-fit: cover; object-position: 50% 22%; translate: calc((var(--i) - var(--t)) * 100%) 0; -webkit-mask: var(--mask-fade-y); mask: var(--mask-fade-y); }
+  .darshan-track { bottom: auto; height: var(--photo); }
+  .darshan-names { position: static; translate: none; width: auto; padding: var(--space-5) var(--space-5) 0; text-shadow: none; }
+  .darshan-names::before { display: none; }
+  .darshan h1 { font-size: var(--text-heading); white-space: normal; }
+  .darshan h1 span { white-space: nowrap; }
+  .altar-name { font-size: var(--text-title); white-space: normal; text-wrap: balance; }
+  .darshan-gloss { font-size: var(--text-body); }
+  .darshan-slide { top: calc(var(--photo) / 2); left: 0; }
+  .darshan-slide[value="1"] { right: 0; }
+  .founder { row-gap: var(--space-7); }
+  .founder-quote { grid-column: 1 / span 6; }
+  .founder-photo { grid-column: 7 / span 6; grid-row: 1 / span 2; padding: 0; }
+  .founder-copy { grid-column: 1 / span 6; align-self: start; }
+  .gifts a { grid-template-columns: 36% minmax(0, 1fr) auto; row-gap: var(--space-3); align-content: center; column-gap: var(--space-6); padding-right: var(--space-6); }
+  .gifts p { grid-column: 2; padding-left: 0; border-left: 0; }
+  .gifts .arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .join { grid-template-columns: minmax(0, 1fr); }
+  .foot-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-6); }
+  .foot-row > :is(address, div) { padding: 0; border-left: 0; }
+  .foot-lang { justify-self: start; }
+}
+@media (max-width: 700px) {
+  /* The logo moves to the left, the language and the Menu button stay at the right. */
+  .top { padding: var(--space-4) var(--space-5); }
+  .top-row { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .v3-full { --top: 141px; }
+  .darshan { padding-bottom: var(--space-9); }
+  .top-brand { --mark: 64px; grid-column: 1; }
+  .top-brand::before { display: none; }
+  .top-end { grid-column: 2; justify-content: flex-end; align-self: center; margin-top: 0; }
+  /* The line runs to both edges of the screen and fades at its end, so it reads as one that scrolls. */
+  .top-line { margin-inline: calc(-1 * var(--space-5)); padding-inline: var(--space-5); -webkit-mask: var(--mask-fade-end); mask: var(--mask-fade-end); }
+  .top-line .menu { padding-right: var(--space-8); }
+  .upcoming li { grid-template-columns: 84px minmax(0, 1fr); column-gap: var(--space-4); }
+  .upcoming time { letter-spacing: normal; text-transform: none; }
+  .upcoming-thumb { display: none; }
+  .upcoming a, .upcoming-at { grid-column: 2; }
+  .upcoming h3 { font-size: var(--text-lead); }
+  .founder { display: block; }
+  .founder-photo { max-width: 320px; margin: var(--space-7) auto; }
+  .gifts a { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding: 0 var(--space-5) var(--space-5); }
+  .gifts img { position: static; grid-column: 1 / -1; width: calc(100% + 2 * var(--space-5)); max-width: none; height: auto; aspect-ratio: 16 / 9; margin: 0 calc(-1 * var(--space-5)) var(--space-2); }
+  .gifts h3, .gifts p { grid-column: 1; }
+  .gifts .arrow { grid-column: 2; grid-row: 2 / span 2; }
+  .feast { padding-bottom: var(--space-8); }
+  .feast-when { flex-direction: column; align-items: center; font-size: var(--text-lead); }
+  .feast-when span + span::before { display: none; }
+  .feast .trio { flex-wrap: nowrap; gap: var(--space-4); }
+  .feast .trio li { font-size: var(--text-label); }
+  .join ul { grid-template-columns: minmax(0, 1fr); }
+  .join li { border-left: 0; border-top: var(--border); }
+  .join a { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; min-height: 0; padding: var(--space-4) 0; }
+  .join .arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .moments-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot-row { grid-template-columns: minmax(0, 1fr); }
+}

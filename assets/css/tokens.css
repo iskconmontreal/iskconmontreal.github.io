@@ -1,0 +1,187 @@
+/* Design tokens – the only place where raw colours, sizes and spacing are written.
+   Every rule in site.css draws from here; scripts/check-tokens.mjs keeps it so.
+   Documentation: DESIGN.md. */
+:root {
+  /* ── Palette: the primitives ────────────────────────── */
+  --white:        #ffffff;
+  --cream:        #faf8f3;   /* printed-card paper */
+  --paper:        #f8efdc;   /* the cream of the temple's posters */
+  --wheat:        #e3d7bd;   /* hairlines on it */
+  --mist:         #f0eff5;   /* violet-tinted paper */
+  --charcoal:     #221f1e;   /* ink */
+  --stone:        #6b6b6b;   /* secondary ink, 5.3:1 on white */
+  --sand:         #e0dad3;   /* hairlines on paper */
+  --night:        #15131e;   /* the temple at night: masthead, hero */
+  --plum:         #221a2b;   /* footer */
+  --ivory:        #faf6ef;   /* text on dark */
+  --gold:         #d4b77e;   /* ornament and accent on dark; never text on light */
+  --bronze:       #796038;   /* gold that can be read on light, 5.9:1 on white */
+  --violet:       #5b5fa6;   /* links on light, 5.8:1 on white */
+
+  /* ── Colour roles ───────────────────────────────────── */
+  --color-bg:             var(--white);
+  --color-bg-warm:        var(--cream);
+  --color-bg-tint:        var(--mist);
+  --color-bg-dark:        var(--night);
+  --color-bg-deep:        var(--plum);
+  --color-text:           var(--charcoal);
+  --color-text-muted:     var(--stone);
+  --color-text-on-dark:   var(--ivory);
+  --color-accent:         var(--gold);     /* on dark surfaces */
+  --color-accent-ink:     var(--bronze);   /* the same accent on light surfaces */
+  --color-link:           var(--violet);
+  --color-now:            var(--violet);   /* today, now, next */
+  --color-rule:           var(--sand);
+  --color-rule-on-dark:   color-mix(in srgb, var(--gold) 28%, transparent);
+  --color-scrim:          color-mix(in srgb, var(--night) 82%, transparent);
+  --color-scrim-soft:     color-mix(in srgb, var(--night) 45%, transparent);
+
+  /* ── Typefaces ──────────────────────────────────────── */
+  --font-display:    'Marcellus', Georgia, serif;                         /* headings, titles, names */
+  --font-text:       'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif; /* reading and interface */
+  --font-devotional: 'Cormorant Garamond', Georgia, serif;                /* italic only: welcome, quotations, captions */
+  --weight-regular:  400;
+  --weight-medium:   500;
+
+  /* ── Type scale (≈1.25 steps; the top steps are fluid) ─ */
+  --text-label:      12px;                               /* uppercase labels, captions, metadata */
+  --text-small:      14px;                               /* navigation, secondary text */
+  --text-body:       16px;                               /* reading text */
+  --text-lead:       20px;                               /* lead paragraphs, list titles */
+  --text-title:      24px;                               /* h3, quotations */
+  --text-subheading: clamp(28px, 2.6vw, 36px);           /* small section headings */
+  --text-heading:    clamp(32px, 3.6vw, 48px);           /* h2 */
+  --text-page-title: clamp(40px, 4.6vw, 64px);           /* h1 */
+  --text-display:    clamp(40px, 5.6vw, 80px);           /* the hero name */
+  --text-poster:     clamp(48px, 10vw, 136px);           /* the invitation card */
+
+  --leading-tight:   1.15;   /* headings */
+  --leading-snug:    1.4;    /* titles, interface, short lines */
+  --leading-body:    1.7;    /* paragraphs */
+
+  --tracking-caps:   .06em;  /* uppercase display: names, the mantra */
+  --tracking-label:  .18em;  /* uppercase labels */
+
+  /* ── Space (4px base) ───────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+  --space-section: clamp(var(--space-8), 8vw, var(--space-10));   /* between page sections */
+
+  /* ── Layout ─────────────────────────────────────────── */
+  --width-content: 1200px;
+  --gutter:        max(var(--space-5), calc((100% - var(--width-content)) / 2));
+  --measure:       62ch;     /* reading line length */
+  --size-hit:      44px;     /* minimum touch target */
+  --size-control:  48px;     /* buttons */
+
+  /* ── Shape, depth, motion ───────────────────────────── */
+  --border:          1px solid var(--color-rule);
+  --border-on-dark:  1px solid var(--color-rule-on-dark);
+  --radius-round:    50%;
+  --radius-arch:     46% 46% 0 0;
+  --shadow-lift:     0 24px 48px -24px var(--color-scrim);
+  --ease-out:        cubic-bezier(.16, 1, .3, 1);
+  --duration-fast:   200ms;
+  --duration-slow:   650ms;
+  --z-top:           400;
+  --ornament-fan:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 124'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M40 0A40 40 0 0 1 0 40'/%3E%3Cpath d='M52 0A52 52 0 0 1 0 52'/%3E%3Cpath d='M64 0A64 64 0 0 1 0 64'/%3E%3C/g%3E%3Cpath stroke='%23000' stroke-width='2.4' stroke-linecap='round' d='M76 0 118 0M75.1 11.9 116.6 18.5M72.3 23.5 112.2 36.5M67.7 34.5 105.1 53.6M61.5 44.7 95.5 69.4M53.7 53.7 83.4 83.4M44.7 61.5 69.4 95.5M34.5 67.7 53.6 105.1M23.5 72.3 36.5 112.2M11.9 75.1 18.5 116.6M0 76 0 118'/%3E%3C/svg%3E");   /* art-deco corner, used as a mask */
+  --ornament-wave:   url("/assets/img/status-wave.svg");   /* the gold wave rule, used as a mask */
+
+  /* ── Shared with the home page proposals ────────────── */
+  --font-numeral:     var(--font-display);   /* large figures of a date */
+  --weight-bold:      700;
+  --text-numeral:     clamp(40px, 4.4vw, 60px);   /* the day of an upcoming date */
+  --leading-none:     1;        /* single-line display type */
+  --tracking-title:   .03em;    /* capitals at display sizes */
+  --radius-pill:      999px;
+  --dome:             clamp(36px, 6.5vw, 104px);                      /* rise of the curved edge between cream and charcoal */
+  --radius-dome:      50% 50% 0 0 / var(--dome) var(--dome) 0 0;
+  --mask-fade-end:    linear-gradient(to right, black calc(100% - 56px), transparent);   /* a row that scrolls sideways fades out at its end */
+  --mask-fade-y:      linear-gradient(to bottom, transparent, black 7%, black 90%, transparent);     /* a photograph whose top and foot melt into what lies behind */
+  /* The page as it rises over the foot of a picture, which so dissolves into it: level across the middle, bending up a little
+     toward the two ends only. A drawing 1000 wide and 280 deep, stretched to the picture's width and laid 280px deep: its edge
+     lies 160 down in the middle and 120 at the ends, and is softened up and down (not sideways) over about 160px. Used as the
+     mask of a block of the page's own colour laid over the picture: nothing moves under a mask. */
+  --mask-squircle-rise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 280' preserveAspectRatio='none'%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='-40' y='-200' width='1080' height='900'%3E%3CfeGaussianBlur stdDeviation='0 40'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M-20,680H1020V120H1000C910,160 850,160 760,160H240C150,160 90,160 0,120H-20Z'/%3E%3C/svg%3E");
+  --mask-door:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60L436,7.7Q500,0 564,7.7L1000,60Z'/%3E%3C/svg%3E");   /* the upper edge of a section as the head of the temple's doors: two straight slopes to a blunt point; 1000 wide for 60 high */
+  --mask-blur-ends:   linear-gradient(to right, black, transparent 17%, transparent 83%, black);   /* where a lens-blur lies: over the two ends of the screen only */
+  --color-veil:      color-mix(in srgb, var(--night) 28%, transparent);   /* lightest scrim: a photograph under small text */
+  --color-rule-gold: color-mix(in srgb, var(--gold) 60%, transparent);    /* gold hairline on paper */
+  --logo:             url("/assets/img/iskcon-logo.svg");   /* used as a mask, tinted by the text colour */
+  /* The engraving of the altar's three domes from the temple's poster (npm run domes): two masks, 930 wide for 448 high. */
+  --ornament-domes:      url("/assets/img/domes-light.avif");   /* the domes and the flowers at their foot */
+  --ornament-domes-gold: url("/assets/img/domes-gold.avif");    /* their metal, laid over them */
+  --ornament-moon:       url("/assets/img/moon.webp");          /* the moon from a photograph: the Lunar Reconnaissance Orbiter's mosaic of its near side, NASA / GSFC / Arizona State University (npm run moon); a picture, the sky around the disc clear */
+  --ornament-feather:    url("/assets/img/peacock-feather.svg");   /* a peacock feather in outline, rising out of a lower left corner (npm run feather); a mask, 473 wide for 511 high */
+  --icon-arrow:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M3 12h18M14.5 5.5 21 12l-6.5 6.5'/%3E%3C/svg%3E");   /* drawn once, used as a mask */
+  /* Small line icons, same stroke as the arrow */
+  --icon-note:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M9 17.5V5l10-2v12.5'/%3E%3Cellipse cx='6.5' cy='17.5' rx='2.5' ry='2'/%3E%3Cellipse cx='16.5' cy='15.5' rx='2.5' ry='2'/%3E%3Cpath d='M9 9l10-2'/%3E%3C/svg%3E");
+  --icon-book:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5ZM12 6.5V19.5'/%3E%3C/svg%3E");
+  --icon-bowl:        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18c0 4.5-3.5 7.5-9 7.5S3 16.5 3 12ZM8.5 21.5h7M9 9c-1-1.5 1-2.500 0-4M12.5 9c-1-1.5 1-2.500 0-4M16 9c-1-1.5 1-2.500 0-4'/%3E%3C/svg%3E");
+  --icon-clock:       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7v5l3.2 2'/%3E%3C/svg%3E");
+  --icon-pin:         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M12 21c4.2-4.6 6.3-8.2 6.3-11a6.3 6.3 0 0 0-12.6 0c0 2.8 2.1 6.4 6.3 11Z'/%3E%3Ccircle cx='12' cy='10' r='2.3'/%3E%3C/svg%3E");
+}
+
+/* ── Home page proposals (_variants/) ───────────────────────
+   Everything that is not a typeface or a colour is shared with :root.
+   .variant  the typefaces of the proposals: Marcellus over a Baskerville text face.
+   .poster   the palette of the temple's posters (cream paper, charcoal, soft gold, sage),
+             worn by a proposal whose front matter says `palette: poster` (v2.0, v3.0, v4).
+             Without it a proposal takes the site's own colours (v3). */
+.variant {
+  --font-display:     'Marcellus', 'Libre Baskerville', Georgia, serif;   /* titles, set in capitals */
+  --font-text:        'Libre Baskerville', Georgia, serif;                /* reading text; covers every IAST letter (ṅ ṛ ṇ ṣ), which Marcellus does not */
+  --font-devotional:  'Libre Baskerville', Georgia, serif;                /* its italic */
+  --font-numeral:     var(--font-text);                                   /* dates: Marcellus draws its zero as a capital O */
+  --font-note:        'Cormorant Garamond', 'Libre Baskerville', Georgia, serif;   /* italic only: a word beside an ornament (the moon's phase) */
+}
+
+/* .dusk    the site's own palette on ivory paper and a lighter dark, worn by a proposal whose front matter says
+             `palette: dusk` (v2.1). Photographs keep the night's scrims. On ivory the secondary ink reads at 5:1,
+             the bronze at 5.6:1, the violet at 5.4:1. */
+.dusk {
+  --dusk: #2c2838;   /* the night, lighter: ivory 13.3:1, gold 7.4:1 */
+  --color-bg:      var(--ivory);
+  --color-bg-dark: var(--dusk);
+  --color-bg-deep: var(--night);   /* a dark block set into the page: the gifts of bhakti, the daily schedule */
+}
+
+.poster {
+
+  /* Palette, sampled from the temple's posters */
+  --paper-deep:   #f1e5cb;   /* a shade under it, for alternate bands */
+  --slate:        #37363b;   /* the poster charcoal; 10.6:1 under cream */
+  --poster-gold:  #f1ce7e;   /* on charcoal only, 8:1 */
+  --sage:         #748f71;   /* the round announcement; cream text on it must be large (3:1) */
+  --sage-deep:    #527050;   /* sage that can be read: on cream, or under small cream text (4.8:1) */
+  --umber:        #6a655d;   /* secondary ink on cream, 5:1 */
+
+  --color-bg:             var(--paper);
+  --color-bg-warm:        var(--paper-deep);
+  --color-bg-dark:        var(--slate);
+  --color-text:           var(--slate);
+  --color-text-muted:     var(--umber);
+  --color-text-on-dark:   var(--paper);
+  --color-accent:         var(--poster-gold);   /* on charcoal, and ornament on cream */
+  --color-accent-ink:     var(--bronze);        /* the gold that can be read on cream, 5.2:1 */
+  --color-now:            var(--sage-deep);     /* today, now, next */
+  --color-ring:           var(--charcoal);      /* the dark ring around the posters' gold disc */
+  --color-rule:           var(--wheat);
+  --color-rule-on-dark:   color-mix(in srgb, var(--poster-gold) 32%, transparent);
+  --color-rule-gold:      color-mix(in srgb, var(--poster-gold) 55%, var(--bronze));   /* gold hairline on cream */
+  --color-ghost:          color-mix(in srgb, var(--poster-gold) 62%, var(--paper));    /* oversized pale letters; decoration only */
+  --color-scrim:          color-mix(in srgb, var(--slate) 84%, transparent);
+  --color-scrim-soft:     color-mix(in srgb, var(--slate) 48%, transparent);
+  --color-veil:           color-mix(in srgb, var(--slate) 28%, transparent);
+  --border:               1px solid var(--color-rule);
+  --border-on-dark:       1px solid var(--color-rule-on-dark);
+  --shadow-lift:          0 24px 48px -24px var(--color-scrim);
+}

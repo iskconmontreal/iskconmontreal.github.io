@@ -1,0 +1,12 @@
+/* The catalogue of blocks (/blocks/): each block under a line that names it. The blocks' own styles are in parts.css. */
+.catalogue { padding-bottom: var(--space-section); }
+.catalogue-head { padding: var(--space-8) var(--gutter) 0; }
+.catalogue-head h1 { font-size: var(--text-page-title); }
+.catalogue-head p { max-width: var(--measure); margin-top: var(--space-4); color: var(--color-text-muted); }
+.catalogue code { color: var(--color-text); font-size: var(--text-small); }
+/* The line that names a block: what to write to get it, and where it is used now. */
+.catalogue-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); margin-top: var(--space-9); padding: var(--space-3) var(--gutter); border-top: 1px solid var(--color-text); font: var(--text-small)/var(--leading-snug) var(--font-text); }
+.catalogue-name b { font-weight: var(--weight-bold); }
+.catalogue-name small { color: var(--color-text-muted); font-size: var(--text-label); }
+.catalogue-name i { margin-left: auto; color: var(--color-accent-ink); }
+.catalogue-pad { padding: 0 var(--gutter); }

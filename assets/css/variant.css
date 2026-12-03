@@ -1,0 +1,76 @@
+/* Home page proposals – what the three drafts share. Values come from tokens.css only
+   (see DESIGN.md); each draft adds its own sheet: v2.css, v3.css, v4.css. */
+
+/* ── Base ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font: var(--text-body)/var(--leading-body) var(--font-text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd, address { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--weight-regular); line-height: var(--leading-tight); text-wrap: balance; }
+h1, h2 { letter-spacing: var(--tracking-title); text-transform: uppercase; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+p { text-wrap: pretty; }
+address { font-style: normal; }
+[hidden] { display: none !important; }   /* whatever layout a part is given, hidden hides it */
+time { font-variant-numeric: lining-nums tabular-nums; }
+::selection { background: var(--color-accent); color: var(--color-text); }
+:focus-visible { outline: 1px solid currentColor; outline-offset: var(--space-1); }
+.skip { position: fixed; top: var(--space-2); left: var(--space-4); z-index: var(--z-top); padding: var(--space-3) var(--space-5); background: var(--color-bg); color: var(--color-text); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Shared pieces ──────────────────────────────────────── */
+/* A small uppercase line that states a fact: a date, a place, an hour. */
+.fact { font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+
+/* A link that leads somewhere; its arrow is drawn once (--icon-arrow), not typed. */
+.go { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--size-hit); font-size: var(--text-small); }
+.go::after, .arrow { content: ''; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat; transition: translate var(--duration-fast) var(--ease-out); }
+.go:hover::after, a:hover > .arrow { translate: var(--space-1) 0; }
+.go-out::after { rotate: -45deg; }
+.go-down::after { rotate: 90deg; }
+
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-4); min-height: var(--size-control); padding: 0 var(--space-6); border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-text-on-dark); font-size: var(--text-small); white-space: nowrap; transition: background-color var(--duration-fast) var(--ease-out); }
+.pill:hover { background: var(--color-accent-ink); }
+
+/* The ISKCON lotus, tinted by the text colour: .emblem is the flower alone, .logo the full mark. */
+.emblem, .logo { display: block; background: currentColor; -webkit-mask: var(--logo) top center / 100% auto no-repeat; mask: var(--logo) top center / 100% auto no-repeat; }
+.emblem { aspect-ratio: 89 / 57; }
+.logo { aspect-ratio: 89 / 90; }
+
+/* The round announcement of the posters: a sage disc, cream words, the last line in bold capitals. */
+.badge { display: grid; place-content: center; justify-items: center; gap: var(--space-2); aspect-ratio: 1; padding: 12%; border-radius: var(--radius-round); background: var(--sage); color: var(--color-text-on-dark); font: var(--text-title)/var(--leading-snug) var(--font-text); text-align: center; text-wrap: balance; transition: background-color var(--duration-fast) var(--ease-out); }
+.badge .emblem { width: 44px; margin-bottom: var(--space-2); color: var(--color-accent); }
+.badge strong { font-weight: var(--weight-bold); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.badge strong span { display: block; white-space: nowrap; }
+a.badge:hover { background: var(--sage-deep); }
+
+/* The posters' small line icons (drawn in tokens.css), and the row of three under a title. */
+.icon { display: block; width: 32px; height: 32px; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.icon-note { --icon: var(--icon-note); }
+.icon-book { --icon: var(--icon-book); }
+.icon-bowl { --icon: var(--icon-bowl); }
+.trio { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-5) var(--space-7); }
+.trio li { display: grid; justify-items: center; align-content: start; gap: var(--space-3); max-width: 18ch; text-wrap: balance; font: var(--text-small)/var(--leading-snug) var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; text-align: center; }
+.trio .icon { color: var(--color-accent); }
+
+/* The menu scrolls sideways on narrow screens and fades at its end, so it reads as scrolling. */
+@media (max-width: 1050px) {
+  .top-menu { -webkit-mask: var(--mask-fade-end); mask: var(--mask-fade-end); }
+  .top-menu a:last-child { padding-right: var(--space-8); }
+}
+
+/* ── Switch between the proposals (drafts only) ─────────── */
+.proposals { position: fixed; left: var(--space-3); bottom: var(--space-3); z-index: var(--z-top); display: grid; overflow: hidden; border-radius: var(--radius-pill); background: var(--color-bg-dark); color: var(--color-text-on-dark); font-size: var(--text-label); }
+.proposals a { display: grid; place-items: center; min-width: var(--size-hit); height: var(--space-6); padding-inline: var(--space-2); white-space: nowrap; }
+.proposals a:hover { color: var(--color-accent); }
+.proposals [aria-current] { background: var(--color-accent); color: var(--color-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media (max-width: 1050px) { .proposals { left: 50%; translate: -50% 0; grid-auto-flow: column; } }
+@media print { .proposals { display: none; } }

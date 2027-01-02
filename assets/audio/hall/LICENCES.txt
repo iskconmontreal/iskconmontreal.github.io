@@ -1,0 +1,81 @@
+The sounds of the temple hall's walk. Each was cut, made one channel and brought to one loudness (scripts/hall-sounds.mjs).
+
+bell.mp3
+  Ship's bell of the icebreaker Kuna
+  Work With Sounds, Museum of Municipal Engineering, Kraków
+  CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:WWS_IcebreakerKunashipsbell.ogg
+
+ghanta-0.mp3, ghanta-1.mp3, ghanta-2.mp3, ghanta-3.mp3
+  Small brass bell, takes 3, 8, 9 and 5
+  nicola_ariutti
+  CC0 1.0
+  https://freesound.org/s/331672/, 331675, 331674, 331670
+
+conch-0.mp3, conch-1.mp3, conch-2.mp3
+  Snailhorn (a shell with its tip taken off, śaṅkha, dung kar)
+  Ohrwurm
+  CC0 1.0
+  https://freesound.org/s/64830/
+
+clap-0.mp3, clap-1.mp3, clap-2.mp3
+  Clap, solo, Versilian Community Sample Library
+  Versilian Studios
+  CC0 1.0
+  https://github.com/sgossner/VCSL
+
+ching.mp3
+  Little zill from Nepal, 7 cm
+  Hadi
+  CC0 1.0
+  https://commons.wikimedia.org/wiki/File:Audio_Zill_small_2.mp3
+
+kartala.mp3
+  Kartala, one stroke
+  matiasromero
+  CC0 1.0
+  https://freesound.org/s/65489/
+
+kartala-shut-0.mp3, kartala-shut-1.mp3, kartala-shut-2.mp3
+  Rhythm of kartalas
+  matiasromero
+  CC0 1.0
+  https://freesound.org/s/65492/
+
+ge.mp3
+  Tabla, ghe
+  dio_333
+  CC0 1.0
+  https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples
+
+ka.mp3
+  Tabla, ke
+  dio_333
+  CC0 1.0
+  https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples
+
+ta.mp3
+  Tabla, te
+  dio_333
+  CC0 1.0
+  https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples
+
+tin.mp3
+  Tabla, na
+  dio_333
+  CC0 1.0
+  https://github.com/sonic-pi-net/sonic-pi/tree/dev/etc/samples
+
+japa.mp3
+  The mahā-mantra, led by a singer of the temple in its own broadcast of 19 July 2025 (YouTube, fRoJXhSviRI), half as fast again
+  ISKCON Montréal
+  used with its leave
+  scripts/kirtan/README.md
+
+reed-0.mp3, reed-8.mp3, reed-16.mp3, reed-24.mp3, reed-32.mp3
+  Harmonium Samples, All Keys and Drones
+  Donya Quick
+  CC0 1.0
+  https://freesound.org/s/330410/
+
+The drum's strokes are those of a tabla: no free recording of a mridanga (khol) was found.

@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ISKCON Montreal//Sunday Feast//EN
+BEGIN:VEVENT
+UID:sunday-feast@iskconmontreal.ca
+DTSTAMP:20260701T000000Z
+DTSTART;TZID=America/Toronto:20260705T170000
+DTEND;TZID=America/Toronto:20260705T204500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Sunday Feast – ISKCON Montréal
+DESCRIPTION:Kirtan\, Bhagavad-gītā class\, free vegetarian feast. Open to all\, no reservation.
+LOCATION:1626 Pie-IX Boulevard\, Montréal\, QC H1V 2C5
+END:VEVENT
+END:VCALENDAR

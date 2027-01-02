@@ -1,0 +1,3 @@
+hare-krishna-0 and hare-krishna-1 (.webm, .m4a), hare-krishna.json: from the temple's own broadcast of 19 July 2025 (YouTube, fRoJXhSviRI), used with its leave. How they were made: scripts/kirtan/README.md
+gaura-arati-0 to gaura-arati-7 (.webm, .m4a), gaura-arati.json: from the temple's own broadcast of 27 September 2026 (YouTube, xMj87tjFz-E). How they were made: the same page
+tulasi-kirtana-0 to tulasi-kirtana-9 (.webm, .m4a), tulasi-kirtana.json: from the temple's own broadcast of 5 November 2025 (YouTube, jPpEsqQQUiY). How they were made: the same page

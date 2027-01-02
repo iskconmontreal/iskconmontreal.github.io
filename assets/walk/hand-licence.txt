@@ -1,0 +1,5 @@
+The visitor's own hands in the temple hall (hand.bin) are made from the body, the bones and their weights in the assets of
+MakeHuman, https://github.com/makehumancommunity/makehuman , which its team released in September 2020 under CC0 1.0
+(LICENSE.md there, part C): https://creativecommons.org/publicdomain/zero/1.0/
+Taken were a right hand and its forearm. How they lie on each thing, the sleeve and the picture of the skin
+(hand.webp, hand-s.webp) are our own.
